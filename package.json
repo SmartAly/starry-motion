@@ -1,0 +1,19 @@
+{
+  "name": "starry-motion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中文 UI/UX 微动效组件库：100 个组件、9 大分类，单文件零 CDN 构建",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node scripts/check.mjs",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

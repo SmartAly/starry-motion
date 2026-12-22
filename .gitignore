@@ -3,3 +3,12 @@ index-lucian10.html.bak
 *.bak
 .DS_Store
 effects/
+
+# 依赖与编辑器配置
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+
+# CI workflow 需手动添加（App 无 Workflows 权限，推送排除避免 403）
+.github/workflows/

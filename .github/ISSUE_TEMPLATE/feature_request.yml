@@ -1,0 +1,46 @@
+name: 新组件或功能建议 / Component & Feature Request
+description: 提议新增微动效组件、分类改进或工具链增强
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属分类 / Category
+      options:
+        - 按钮
+        - 开关与选择
+        - 表单与输入
+        - 导航与标签
+        - 卡片与内容
+        - 反馈与加载
+        - 文字与光标
+        - 数据与图表
+        - 商业与工具
+        - 站内功能 / 工程改进
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: 组件或功能名称 / Name
+      placeholder: 例如：液体进度条 / Liquid Progress
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 效果与场景说明 / Description & Use Case
+      description: 描述期望的交互流程、动效反馈、参考链接或使用场景。
+    validations:
+      required: true
+
+  - type: checkbox
+    id: checks
+    attributes:
+      label: 附注 / Notes
+      options:
+        - label: 该动效可通过纯 CSS 或原生 JS（零外部运行时依赖）实现
+        - label: 我愿意提交 PR 实现该组件/功能
