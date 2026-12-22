@@ -1,0 +1,667 @@
+:root {
+  --spring: cubic-bezier(0.34, 1.45, 0.64, 1); /* Lucian --ux-spring */
+  --smooth: cubic-bezier(0.2, 0.8, 0.2, 1); /* Lucian --ux-ease */
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: background-color 0.35s var(--smooth), color 0.35s var(--smooth);
+  overflow-x: hidden;
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+html.dark .dot-grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.motion-card {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: cardIn 0.5s var(--smooth) forwards;
+}
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 1. 磁吸按钮 */
+.magnetic-btn {
+  transition: transform 0.7s var(--spring), box-shadow 0.5s var(--smooth);
+}
+.magnetic-btn:hover { will-change: transform; }
+
+/* 2. 流光边框卡片 */
+.shimmer-border-wrap {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.25);
+}
+.shimmer-border-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, transparent 0deg, #6366f1 60deg, #38bdf8 120deg, transparent 180deg);
+  animation: borderSpin 3.6s linear infinite;
+}
+@keyframes borderSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 3. 弹性折叠面板 */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--smooth);
+}
+.accordion-item.is-open .accordion-body {
+  grid-template-rows: 1fr;
+}
+.accordion-chevron {
+  transition: transform 0.35s var(--spring);
+}
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* 4. 动态标签指示器 */
+.pill-tabs-track {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 9999px;
+}
+.pill-tabs-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 9999px;
+  transition: transform 0.5s var(--spring), width 0.45s var(--smooth);
+  pointer-events: none;
+}
+
+/* 5. 3D 悬浮倾斜卡 */
+.tilt-stage { perspective: 800px; }
+.tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--spring);
+}
+.tilt-card:hover { will-change: transform; }
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--smooth);
+  background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), rgba(99,102,241,0.12) 45%, transparent 72%);
+}
+.tilt-card:hover .tilt-glare { opacity: 1; }
+
+/* 6. 加载完成按钮 */
+.spinner-ring {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spinLoader 0.7s linear infinite;
+}
+@keyframes spinLoader { to { transform: rotate(360deg); } }
+
+/* 8. 呼吸状态徽章 */
+@keyframes pulsePing {
+  0% { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulsePing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* 9. 会员黑卡翻转 */
+.flip-scene { perspective: 900px; width: 224px; height: 132px; }
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--spring);
+  cursor: pointer;
+}
+.flip-scene.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* 11. 滑动开关与弹性胶囊 */
+.elastic-switch {
+  position: relative;
+  width: 68px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.35s var(--smooth);
+  padding: 4px;
+}
+html.dark .elastic-switch { background: #27272a; }
+.elastic-switch.is-on { background: #10b981 !important; }
+.elastic-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  transition: transform 0.38s var(--spring), width 0.2s var(--smooth);
+}
+.elastic-switch.is-on .elastic-knob { transform: translateX(32px); }
+.elastic-switch:active .elastic-knob { width: 38px; }
+.elastic-switch.is-on:active .elastic-knob { transform: translateX(22px); }
+
+/* 12. 待办勾选划线 */
+.todo-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.todo-check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.8px solid #94a3b8;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--spring);
+  flex-shrink: 0;
+}
+.todo-item-row.is-checked .todo-check-box {
+  background: #6366f1;
+  border-color: #6366f1;
+  transform: scale(1.06);
+}
+.todo-check-path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.35s var(--smooth) 0.05s;
+}
+.todo-item-row.is-checked .todo-check-path { stroke-dashoffset: 0; }
+.todo-label-text { position: relative; font-size: 13px; transition: opacity 0.35s var(--smooth); }
+.todo-label-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 52%;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--smooth);
+}
+.todo-item-row.is-checked .todo-label-text { opacity: 0.45; }
+.todo-item-row.is-checked .todo-label-text::after { transform: scaleX(1); }
+
+/* 13. 复制对勾切换 */
+.copy-state-btn { transition: background-color 0.35s var(--smooth), border-color 0.35s var(--smooth), color 0.35s var(--smooth), transform 0.45s var(--spring); }
+.copy-state-btn.is-copied {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #10b981 !important;
+}
+.check-draw path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.35s var(--smooth) 0.05s;
+}
+.is-copied .check-draw path { stroke-dashoffset: 0; }
+
+/* 14. 点赞爱心迸发 */
+.like-burst-btn.is-liked .heart-svg {
+  animation: heartPop 0.42s var(--spring) forwards;
+}
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.42); }
+  75% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.spark-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkFly 0.56s var(--smooth) forwards;
+}
+@keyframes sparkFly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+}
+
+/* 15. 书签丝带下拉 */
+.bookmark-ribbon-btn.is-saved .bookmark-svg {
+  animation: ribbonDrop 0.46s var(--spring) forwards;
+}
+@keyframes ribbonDrop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(5px) scale(0.92, 1.12); }
+  70% { transform: translateY(-2px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* 16. 日夜天空开关 */
+.sky-toggle-btn {
+  position: relative;
+  width: 96px;
+  height: 48px;
+  border-radius: 9999px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow 0.5s var(--smooth);
+  background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.18), 0 4px 14px rgba(56,189,248,0.28);
+}
+.sky-toggle-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  opacity: 0;
+  transition: opacity 0.5s var(--smooth);
+}
+.sky-toggle-btn.is-night::before { opacity: 1; }
+.sky-toggle-btn.is-night {
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 4px 16px rgba(30,27,75,0.45);
+}
+.sky-thumb {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 14px rgba(253,224,71,0.85), inset -2px -2px 4px rgba(234,179,8,0.5);
+  transition: transform 0.5s var(--spring), background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.sky-toggle-btn.is-night .sky-thumb {
+  transform: translateX(48px);
+  background: #e2e8f0;
+  box-shadow: 0 0 14px rgba(226,232,240,0.5), inset -4px -3px 6px rgba(100,116,139,0.35);
+}
+.moon-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(100,116,139,0.35);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.35s ease 0.1s, transform 0.4s var(--spring) 0.1s;
+}
+.sky-toggle-btn.is-night .moon-crater { opacity: 1; transform: scale(1); }
+.sky-clouds {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  width: 28px;
+  height: 12px;
+  background: #ffffff;
+  border-radius: 9999px;
+  opacity: 0.92;
+  transition: transform 0.45s var(--smooth), opacity 0.32s ease;
+}
+.sky-clouds::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+.sky-toggle-btn.is-night .sky-clouds { transform: translateY(20px); opacity: 0; }
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.4s ease 0.1s, transform 0.45s var(--smooth) 0.1s;
+}
+.sky-toggle-btn.is-night .sky-stars { opacity: 1; transform: translateY(0); }
+.sky-star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: twinkle 2s infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 17. 星级评分交互 */
+.star-rate-btn { transition: transform 0.22s var(--spring), color 0.18s ease; }
+.star-rate-btn:hover { transform: scale(1.22); }
+.star-rate-btn.is-pop { animation: starPop 0.38s var(--spring); }
+@keyframes starPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* 18. 滚动数字步进器 */
+.roller-viewport {
+  position: relative;
+  width: 34px;
+  height: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roller-digit {
+  position: absolute;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.26s var(--smooth), opacity 0.2s ease;
+}
+
+/* 19. 底部浮动消息条 */
+.mini-snackbar {
+  transform: translateY(16px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s var(--spring), opacity 0.22s ease;
+}
+.mini-snackbar.is-visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.snack-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+.mini-snackbar.is-visible .snack-progress-bar {
+  transform: scaleX(0);
+  transition: transform 3.5s linear;
+}
+
+/* 20. 骨架屏流光加载 */
+.shimmer-box {
+  position: relative;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+html.dark .shimmer-box { background: rgba(255,255,255,0.08); }
+.shimmer-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: shimmerSweep 1.35s linear infinite;
+}
+html.dark .shimmer-box::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}
+@keyframes shimmerSweep { 100% { transform: translateX(100%); } }
+
+/* 扩展微动效公共样式 */
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes waveBounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes floatDot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes vinylSpin { to { transform: rotate(360deg); } }
+@keyframes bellShake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(16deg); }
+  40% { transform: rotate(-14deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(-6deg); }
+}
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(0.4); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.anim-gradient-text {
+  background: linear-gradient(90deg, #6366f1, #38bdf8, #ec4899, #6366f1);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradientShift 3.2s linear infinite;
+}
+.vinyl-disc.is-playing { animation: vinylSpin 4s linear infinite; }
+.bell-shake.is-ringing { animation: bellShake 0.65s ease; transform-origin: top center; }
+.eq-bar {
+  width: 4px;
+  border-radius: 9999px;
+  animation: waveBounce 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+  transition: transform 0.35s var(--smooth);
+}
+.eq-bar.paused { animation: none; transform: scaleY(0.35); }
+.liquid-glass-btn {
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 8px 24px rgba(99,102,241,0.25);
+}
+.ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.45);
+  transform: scale(0);
+  animation: rippleExpand 0.75s var(--smooth) forwards;
+  pointer-events: none;
+}
+@keyframes rippleExpand {
+  to { transform: scale(4); opacity: 0; }
+}
+.cube-3d {
+  position: relative;
+  height: 36px;
+  perspective: 400px;
+}
+.cube-word {
+  transition: transform 0.45s var(--spring), opacity 0.35s ease;
+}
+.spoiler-blur {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.45s var(--smooth);
+  cursor: pointer;
+}
+.spoiler-blur.is-revealed { filter: blur(0); user-select: auto; }
+.modal-backdrop { transition: opacity 0.3s var(--smooth); }
+.modal-panel { transition: transform 0.45s var(--spring), opacity 0.3s var(--smooth); }
+
+/* 12项精准修复专用样式 */
+.flip-clock-unit {
+  perspective: 260px;
+  display: inline-block;
+}
+.flip-clock-card {
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition: transform 0.35s var(--smooth);
+}
+.flip-clock-card.is-flipping {
+  animation: flipDigit 0.48s var(--smooth);
+}
+@keyframes flipDigit {
+  0% { transform: rotateX(0deg); }
+  45% { transform: rotateX(-88deg); }
+  55% { transform: rotateX(88deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.activity-ring-progress {
+  transition: stroke-dashoffset 0.9s var(--smooth);
+}
+
+.pie-donut-seg {
+  transition: stroke-width 0.45s var(--spring);
+}
+
+@keyframes voiceRingExpand {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+.voice-pulse-wrap.is-recording .voice-ring {
+  animation: voiceRingExpand 1.4s ease-out infinite;
+}
+.voice-pulse-wrap.is-recording .voice-ring-delay {
+  animation-delay: 0.7s;
+}
+
+@keyframes cartBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.28) rotate(-8deg); }
+  70% { transform: scale(0.92) rotate(4deg); }
+}
+.cart-bounce {
+  animation: cartBounce 0.42s var(--spring);
+}
+
+.island-shell {
+  max-width: 152px;
+  padding: 0 14px;
+  transition: max-width 0.6s var(--smooth), padding 0.5s var(--smooth), background-color 0.35s var(--smooth);
+}
+.island-shell.is-expanded {
+  max-width: 240px;
+  padding: 0 18px;
+}
+.island-extra {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.55s var(--smooth), opacity 0.35s var(--smooth);
+}
+.island-shell.is-expanded .island-extra {
+  max-width: 140px;
+  opacity: 1;
+}
+
+.focus-pill {
+  transition: background-color 0.35s var(--smooth), border-color 0.35s var(--smooth), color 0.35s var(--smooth);
+}
+.focus-dot {
+  transition: transform 0.38s var(--spring), background-color 0.3s ease;
+}
+.focus-pill.is-active .focus-dot {
+  transform: translateX(16px);
+}
+
+.reset-spin {
+  animation: orbitSpin 0.42s var(--smooth);
+}
+
+/* —— 动效流畅度对齐 Lucian（tokens 见 :root）—— */
+/* Tailwind 工具类默认 cubic-bezier(.4,0,.2,1)/150ms 偏生硬，统一到 Lucian ease；
+   纯 .transition 时长对齐 Lucian 颜色 .3-.45s / transform .45s 区间 */
+.transition, .transition-all, .transition-transform, .transition-opacity, .transition-colors {
+  transition-timing-function: var(--smooth);
+}
+.transition { transition-duration: 0.32s; }
+.motion-card { transition: border-color 0.35s var(--smooth); }
+#globalToast { transition: transform 0.45s var(--spring), opacity 0.3s var(--smooth); }
+
+/* 浮动标签：transform 代替 top/font-size 动画（不重排） */
+.float-label {
+  transform-origin: left center;
+  transition: transform 0.45s var(--spring), color 0.35s var(--smooth);
+}
+.float-input:focus + .float-label,
+.float-input:not(:placeholder-shown) + .float-label {
+  transform: translateY(-9px) scale(0.85);
+  color: #6366f1;
+}
+
+/* 下划线 Tab 指示器：transform + width（Lucian tabs 同法） */
+.ul-line { transition: transform 0.5s var(--spring), width 0.45s var(--smooth); }
+
+/* 下拉菜单：Lucian 菜单 opacity .2s / transform .45s spring / visibility 延迟 */
+.dd-menu {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transform-origin: top left;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s var(--smooth), transform 0.45s var(--spring), visibility 0s linear 0.45s;
+}
+.dd-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.25s var(--smooth), transform 0.45s var(--spring), visibility 0s;
+}
+
+/* 展开卡：与手风琴同法 grid-rows 过渡，不再 hidden 跳变 */
+.exp-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.38s var(--smooth), opacity 0.3s var(--smooth);
+}
+.exp-body > div { overflow: hidden; }
+.expand-card.is-open .exp-body { grid-template-rows: 1fr; opacity: 1; }
+
+/* 堆叠卡：只动 transform/opacity，时长对齐 Lucian 卡片 .5s spring */
+.stack-item { transition: transform 0.5s var(--spring), opacity 0.4s var(--smooth); }
+
+/* 动态柱状图：scaleY 代替 height（不重排） */
+.dbar { transform-origin: bottom; transition: transform 0.55s var(--spring); }
+
+/* 自动增高输入框高度过渡 */
+.auto-ta { transition: height 0.25s var(--smooth); }
+
+/* 旋钮：Lucian transform .5s spring */
+.dial-knob { transition: transform 0.5s var(--spring); }
+
+/* 滑动解锁填充：scaleX 代替 width */
+.unlock-fill { transform-origin: left center; transform: scaleX(0); }
+
+/* Reduced motion：与 Lucian tokens.css 同款，终态直接呈现 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

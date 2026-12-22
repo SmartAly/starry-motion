@@ -1,0 +1,5 @@
+# 历史版本备份，不进仓库
+index-lucian10.html.bak
+*.bak
+.DS_Store
+effects/

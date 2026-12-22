@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562">
+  <defs>
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#242426" />
+    </pattern>
+  </defs>
+  <rect width="1000" height="562" fill="#040405" />
+  <rect width="1000" height="562" fill="url(#dot-grid)" />
+  <path d="M 117 368 C 122 330, 148 250, 198 208 C 226 184, 248 192, 248 228 C 248 268, 214 328, 190 326 C 172 324, 186 276, 224 242 C 256 214, 286 218, 294 240 C 300 258, 284 288, 265 306" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="332" y="314" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="86" font-weight="400" letter-spacing="-1.5">Starry Motion</text>
+</svg>

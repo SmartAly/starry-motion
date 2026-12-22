@@ -1,0 +1,3 @@
+// 全局共享：组件注册表与 logo。build.mjs 按 globals → components → demos → app 顺序拼装。
+const SM_COMPONENTS = [];
+const LOGO_SVG = (w, h) => `<svg viewBox="105 185 190 165" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible; flex-shrink: 0; display: block;"><path d="M 118 338 C 126 286, 158 222, 206 206 C 232 198, 240 218, 232 252 C 224 286, 198 318, 186 314 C 176 310, 188 274, 218 248 C 242 226, 266 230, 272 248 C 278 264, 266 286, 250 302" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

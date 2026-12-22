@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starry Motion — 中文 UI/UX 微动效组件库</title>
+  <link rel="icon" href="docs/favicon.svg" type="image/svg+xml" />
+  <!--SM:HEAD_CSS-->
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen dot-grid-bg antialiased selection:bg-indigo-500/30">
+
+  <!-- 顶部导航栏：仅保留 1 个完整等粗圆头 SVG Logo -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-white/[0.07] bg-white/80 dark:bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0 min-w-0">
+        <svg
+          class="text-slate-900 dark:text-white"
+          viewBox="105 185 190 165"
+          width="34"
+          height="30"
+          preserveAspectRatio="xMidYMid meet"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style="overflow: visible; flex-shrink: 0; display: block;"
+        >
+          <path
+            d="M 118 338 C 126 286, 158 222, 206 206 C 232 198, 240 218, 232 252 C 224 286, 198 318, 186 314 C 176 310, 188 274, 218 248 C 242 226, 266 230, 272 248 C 278 264, 266 286, 250 302"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="font-semibold text-[16px] sm:text-[17px] tracking-tight whitespace-nowrap text-slate-900 dark:text-white">Starry Motion</span>
+      </a>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="relative hidden sm:block">
+          <svg class="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜索动效..."
+            class="w-44 md:w-56 pl-9 pr-3 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-colors"
+          />
+        </div>
+
+        <button
+          id="themeToggle"
+          title="切换暗黑 / 浅色模式"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-zinc-300 hover:bg-slate-200/80 dark:hover:bg-white/[0.12] transition active:scale-90 shrink-0"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.02 0l-.7-.7M6.34 6.34l-.7-.7M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20">
+    <!-- Hero 区域 -->
+    <section class="max-w-3xl mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/80 dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-zinc-300 mb-5 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        UI/UX 微动效组件与 AI Prompt 库
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+        Starry Motion
+        <span class="block sm:inline bg-gradient-to-r from-indigo-500 via-purple-500 to-sky-400 bg-clip-text text-transparent font-semibold text-2xl sm:text-4xl sm:ml-2">
+          微动效实验室
+        </span>
+      </h1>
+      <p class="text-slate-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl mb-6">
+        精选可交互 UI/UX 微动效组件，开箱即用，一键复制源码与中文 AI Prompt。
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-zinc-300 border border-slate-300/60 dark:border-white/[0.06]"><i class="ph ph-sparkle text-indigo-500"></i> 实时交互演示</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-zinc-300 border border-slate-300/60 dark:border-white/[0.06]"><i class="ph ph-circle-half text-indigo-500"></i> 暗黑 / 浅色切换</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-zinc-300 border border-slate-300/60 dark:border-white/[0.06]"><i class="ph ph-command text-indigo-500"></i> 一键复制代码 &amp; Prompt</span>
+      </div>
+    </section>
+
+    <!-- 移动端搜索（桌面端在顶栏） -->
+    <div class="relative sm:hidden mb-4">
+      <svg class="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      <input id="searchInputMobile" type="text" placeholder="搜索动效..." class="w-full pl-9 pr-3 py-2 rounded-full text-base bg-white/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-colors" />
+    </div>
+    <!-- 分类筛选栏 -->
+    <div id="filterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-7"></div>
+
+    <!-- 响应式动效组件网格 -->
+    <section id="componentGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></section>
+
+    <!-- 空状态 -->
+    <div id="emptyState" class="hidden py-20 text-center">
+      <p class="text-slate-600 dark:text-zinc-400 text-sm">没有找到匹配的动效组件，换个关键词或切换分类试试吧。</p>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-slate-200/80 dark:border-white/[0.06] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-500">
+      <div class="flex items-center gap-2 text-slate-700 dark:text-zinc-300 font-medium">
+        <svg
+          viewBox="105 185 190 165"
+          width="24"
+          height="21"
+          preserveAspectRatio="xMidYMid meet"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style="overflow: visible; flex-shrink: 0; display: block;"
+        >
+          <path
+            d="M 118 338 C 126 286, 158 222, 206 206 C 232 198, 240 218, 232 252 C 224 286, 198 318, 186 314 C 176 310, 188 274, 218 248 C 242 226, 266 230, 272 248 C 278 264, 266 286, 250 302"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Starry Motion</span>
+      </div>
+      <p>© 2026 Starry Motion · 专为中文设计师与开发者打造的 UI/UX 微动效组件库</p>
+    </div>
+  </footer>
+
+  <!-- 查看代码弹窗 -->
+  <div id="codeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0"></div>
+    <div id="modalPanel" class="modal-panel relative w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#111114] shadow-2xl overflow-hidden opacity-0 scale-95">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-white/[0.08]">
+        <div>
+          <h3 id="modalTitle" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">组件标题</h3>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">可直接复制到 HTML / React 项目中使用</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalCopyBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500 hover:bg-indigo-600 text-white transition active:scale-95">复制代码</button>
+          <button id="modalCloseBtn" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 bg-slate-950 text-zinc-200 overflow-auto max-h-[60vh]">
+        <pre class="text-xs font-mono leading-relaxed whitespace-pre-wrap"><code id="modalCodeContent"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局 Toast 提示 -->
+  <div id="globalToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium shadow-xl flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="globalToastText">已复制到剪贴板</span>
+    </div>
+  </div>
+
+  <!--SM:BODY_JS-->
+</body>
+</html>
