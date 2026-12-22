@@ -2597,10 +2597,7 @@ function bindDemos() {
 // 应用逻辑：状态、筛选、网格渲染、收藏、弹窗、搜索、代码片段拼装。
 // 组件数据来自 src/components/*.js（SM_COMPONENTS），交互来自 src/demos.js。
 const CATEGORIES = ['全部', '按钮', '开关与选择', '表单与输入', '导航与标签', '卡片与内容', '反馈与加载', '文字与光标', '数据与图表', '商业与工具', '已收藏'];
-const COMPONENTS = SM_COMPONENTS.map(c => ({
-  ...c,
-  prompt: `请实现一个「${c.title} (${c.subtitle})」UI/UX 微动效组件，所属分类为「${c.category}」。要求动画流畅自然（优先使用 transform 与 opacity，配合弹簧缓动曲线 cubic-bezier(0.34, 1.45, 0.64, 1)），完整适配浅色与暗黑双主题，具备清晰的悬停与点击交互反馈。`
-}));
+const COMPONENTS = SM_COMPONENTS;
 function getPreviewHTML(id) {
   const c = COMPONENTS.find(x => x.id === id);
   return c ? c.preview : `<span class="text-xs text-slate-400">${id}</span>`;
@@ -2775,7 +2772,7 @@ function bindCardActions() {
   document.querySelectorAll('.copy-prompt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = COMPONENTS.find(c => c.id === btn.dataset.id);
-      if (item) copyText(item.prompt, `已复制「${item.title}」的 AI Prompt`);
+      if (item) copyText(buildPrompt(item), `已复制「${item.title}」的 AI Prompt`);
     });
   });
   document.querySelectorAll('.view-code-btn').forEach(btn => {
@@ -2839,6 +2836,30 @@ function buildSnippet(item) {
     '</body>',
     '</html>'
   ].filter(Boolean).join('\n');
+}
+
+// —— AI Prompt：移植说明 + 组件完整可运行代码（对标 Lucian 的做法）——
+// Lucian 的 prompt 不是一句描述，而是「完整代码 + 移植指令 + 两个槽位」：
+// 让 AI 先看项目框架/样式/主题，再把已验证的组件移植进去并汇报改动。
+function buildPrompt(item) {
+  return [
+    `请把下面这个已验证的 UI 微动效组件移植到我的项目里：「${item.title} (${item.subtitle})」，分类「${item.category}」，来自 Starry Motion。`,
+    '',
+    '插入位置：[插入位置]',
+    '替换目标（可选，没有就删掉这行）：[替换目标]',
+    '',
+    '移植要求：',
+    '1. 先确认我项目的框架（React / Vue / Svelte / 原生 HTML 等）、样式方案（Tailwind / CSS Modules / 全局 CSS）和主题机制（dark class / data-theme / CSS 变量），按项目现有方式改写，不要原样粘贴、不要引入新的 UI 库。',
+    '2. 保留组件的交互流程、状态变化、动画时长与缓动曲线（弹簧 cubic-bezier(0.34, 1.45, 0.64, 1)，常规过渡 cubic-bezier(0.2, 0.8, 0.2, 1)），只动 transform 与 opacity。',
+    '3. 颜色映射到我项目的主题变量，浅色与暗黑双主题都要成立；图标换成项目现有的图标库，没有就保留内联 SVG。',
+    '4. 保留键盘可达性、触摸反馈和 prefers-reduced-motion 处理；文案可按插入位置的语境调整，交互逻辑不要改。',
+    '5. 完成后汇报：改了哪些文件、颜色/字体映射到什么、哪些地方没能验证（比如真实设备手感）。',
+    '',
+    '组件完整代码（单文件可直接运行，含预览 HTML、相关 CSS 与交互 JS）：',
+    '```html',
+    buildSnippet(item),
+    '```'
+  ].join('\n');
 }
 
 // 代码查看弹窗
