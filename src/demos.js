@@ -1059,12 +1059,15 @@ function bindDemos() {
       rings.forEach(r => {
         const full = r.getAttribute('stroke-dasharray');
         r.style.transition = 'none';
+        // 起始帧透明：dashoffset=满长时圆头线帽会在顶部露一个孤点
+        r.style.opacity = '0';
         r.setAttribute('stroke-dashoffset', full);
       });
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           rings.forEach(r => {
-            r.style.transition = 'stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            r.style.transition = 'stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease 0.05s';
+            r.style.opacity = '1';
             r.setAttribute('stroke-dashoffset', r.dataset.target);
           });
         });
