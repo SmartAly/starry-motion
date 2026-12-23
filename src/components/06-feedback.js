@@ -22,7 +22,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "pay-success", title: "支付完成勾环", subtitle: "Payment Success Ring", category: "反馈与加载",
-    preview: `<button data-demo="pay-ok" class="pay-ok-btn relative overflow-hidden flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-medium cursor-pointer"><svg class="pay-ok-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="pay-ok-ring" cx="12" cy="12" r="9"></circle><path class="pay-ok-check" d="M8 12.5l2.6 2.6L16.2 9.4"></path></svg><span class="pay-ok-label w-12 text-center">支付成功</span><span class="pay-ok-shine"></span></button>`
+    preview: `<button data-demo="pay-ok" class="pay-ok-btn relative overflow-hidden flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-medium cursor-pointer"><svg class="pay-ok-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="pay-ok-ring" cx="12" cy="12" r="9"></circle><path class="pay-ok-check" d="M8 12.5l2.6 2.6L16.2 9.4"></path></svg><span class="pay-ok-label w-12 text-center">支付成功</span></button>`
   },
   {
     id: "wave-dot-loader", title: "声波点加载", subtitle: "Wave Dot Loader", category: "反馈与加载",

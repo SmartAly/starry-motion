@@ -1252,7 +1252,7 @@ function bindDemos() {
       timers = [];
       btn.getAnimations().forEach(a => a.cancel());
       icon.classList.remove('is-pop');
-      btn.classList.remove('is-paying', 'is-shine');
+      btn.classList.remove('is-paying');
       if (REDUCE_MOTION) {
         label.textContent = '支付成功';
         return;
@@ -1270,9 +1270,8 @@ function bindDemos() {
         label.textContent = '支付成功';
         icon.classList.add('is-pop');
       }, 920));
-      // 阶段三：胶囊 spring 弹跳 + 微光扫过
+      // 阶段三：胶囊 spring 弹跳
       timers.push(setTimeout(() => {
-        btn.classList.add('is-shine');
         btn.animate(
           [{ transform: 'scale(0.98)' }, { transform: 'scale(1.06)', offset: 0.5 }, { transform: 'scale(1)' }],
           { duration: 560, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
@@ -1280,7 +1279,7 @@ function bindDemos() {
       }, 950));
       // 收尾清理，回到可重播终态
       timers.push(setTimeout(() => {
-        btn.classList.remove('is-paying', 'is-shine');
+        btn.classList.remove('is-paying');
         icon.classList.remove('is-pop');
       }, 1750));
     });
