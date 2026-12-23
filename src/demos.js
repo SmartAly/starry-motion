@@ -724,51 +724,45 @@ function bindDemos() {
   document.querySelectorAll('[data-demo="card-stack"]').forEach(stack => {
     if (stack.dataset.bound === '1') return;
     stack.dataset.bound = '1';
-    const layout = () => {
-      const cards = [...stack.querySelectorAll('.stack-item')];
-      const styles = [
-        { transform: 'translateY(12px) scale(0.9)', zIndex: '1', opacity: '0.75' },
-        { transform: 'translateY(6px) scale(0.95)', zIndex: '2', opacity: '0.9' },
-        { transform: 'translateY(0) scale(1)', zIndex: '3', opacity: '1' }
-      ];
-      cards.forEach((c, i) => {
-        const s = styles[i] || styles[2];
-        c.style.transform = s.transform;
-        c.style.zIndex = s.zIndex;
-        c.style.opacity = s.opacity;
-      });
+    // 位置表：下标 0=队尾，2=顶卡。顺序只由 order 数组维护，不靠 DOM 顺序猜。
+    const POS = [
+      { transform: 'translateY(12px) scale(0.9)', zIndex: '1', opacity: '0.75', hint: '待机排队中' },
+      { transform: 'translateY(6px) scale(0.95)', zIndex: '2', opacity: '0.9', hint: '下一张就绪' },
+      { transform: 'translateY(0) scale(1)', zIndex: '3', opacity: '1', hint: '点击切换下一张' }
+    ];
+    let order = [...stack.querySelectorAll('.stack-item')]; // [队尾, 中间, 顶卡]
+    const place = (card, i) => {
+      const s = POS[i];
+      card.style.transform = s.transform;
+      card.style.zIndex = s.zIndex;
+      card.style.opacity = s.opacity;
+      const hint = card.querySelector('.stack-hint');
+      if (hint) hint.textContent = s.hint;
     };
-    layout();
+    order.forEach(place);
     let busy = false;
     stack.addEventListener('click', () => {
       if (busy) return;
       busy = true;
-      const cards = [...stack.querySelectorAll('.stack-item')];
-      const top = cards[cards.length - 1];
-      const rest = cards.slice(0, -1);
-      // 顶卡飞出的同时，其余卡立即前移补位，避免等飞完才跳
-      const styles = [
-        { transform: 'translateY(12px) scale(0.9)', zIndex: '1', opacity: '0.75' },
-        { transform: 'translateY(6px) scale(0.95)', zIndex: '2', opacity: '0.9' },
-        { transform: 'translateY(0) scale(1)', zIndex: '3', opacity: '1' }
-      ];
-      rest.forEach((c, i) => {
-        const s = styles[i + 1];
-        c.style.transform = s.transform;
-        c.style.zIndex = s.zIndex;
-        c.style.opacity = s.opacity;
-      });
+      const top = order[2];
+      const rest = order.slice(0, 2);
+      // 其余两张立刻 spring 前移一位
+      rest.forEach((c, i) => place(c, i + 1));
+      // 顶卡向右上飞出并淡出（幅度收敛，避免被预览舞台裁切）
       top.style.zIndex = '4';
-      top.style.transform = 'translateX(68px) rotate(10deg) scale(0.96)';
+      top.style.transform = 'translate(56px, -14px) rotate(8deg) scale(0.96)';
       top.style.opacity = '0';
       setTimeout(() => {
-        stack.insertBefore(top, stack.firstChild);
+        // 飞出卡无过渡落到队尾位置，再淡入，避免闪现/扫回
         top.style.transition = 'none';
-        layout();
+        place(top, 0);
+        top.style.opacity = '0';
         void top.offsetWidth;
         top.style.transition = '';
+        top.style.opacity = POS[0].opacity;
+        order = [top, ...rest];
         busy = false;
-      }, 500);
+      }, 520);
     });
   });
 
