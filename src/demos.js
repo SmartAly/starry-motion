@@ -1078,16 +1078,46 @@ function bindDemos() {
   });
 
   // 饼图 / 环形图切换
+  // 外半径恒定 16：环形 r12/线宽8（孔半径8）↔ 饼图 r8/线宽16（孔半径0），
+  // dash 随周长同步缩放保持扇区角度不变，避免旧版线宽24溢出 viewBox 被裁成方块
   document.querySelectorAll('[data-demo="pie-donut"]').forEach(btn => {
     if (btn.dataset.bound === '1') return;
     btn.dataset.bound = '1';
     const segs = btn.querySelectorAll('.pie-donut-seg');
     const label = btn.querySelector('.pd-label');
+    const FRAC = 52 / 75; // 第一扇区占比，与初始 dasharray 一致
+    let t = 0; // 0=环形 1=饼图
+    let raf = 0;
+    const render = () => {
+      const r = 12 - 4 * t;
+      const c = 2 * Math.PI * r;
+      segs.forEach((s, i) => {
+        s.setAttribute('r', r.toFixed(3));
+        s.setAttribute('stroke-width', (8 + 8 * t).toFixed(3));
+        const len = (i === 0 ? FRAC : 1 - FRAC) * c;
+        s.setAttribute('stroke-dasharray', `${len.toFixed(3)} ${(c - len).toFixed(3)}`);
+        s.setAttribute('stroke-dashoffset', i === 0 ? '0' : (-FRAC * c).toFixed(3));
+      });
+    };
     btn.addEventListener('click', () => {
       const isPie = btn.dataset.mode !== 'pie';
       btn.dataset.mode = isPie ? 'pie' : 'donut';
-      segs.forEach(s => s.setAttribute('stroke-width', isPie ? '24' : '8'));
       label.textContent = isPie ? '饼图' : '环形图';
+      const from = t;
+      const to = isPie ? 1 : 0;
+      cancelAnimationFrame(raf);
+      if (REDUCE_MOTION) { t = to; render(); return; }
+      const start = performance.now();
+      const DURATION = 560;
+      const tick = now => {
+        const p = Math.min((now - start) / DURATION, 1);
+        // easeOutBack 轻微过冲，孔半径短暂越过终点再回弹
+        const e = 1 + 1.2 * Math.pow(p - 1, 3) + 0.2 * Math.pow(p - 1, 2);
+        t = from + (to - from) * (p === 1 ? 1 : e);
+        render();
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
     });
   });
 
