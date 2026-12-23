@@ -1,4 +1,4 @@
-// 开关与选择（11）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 开关与选择（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "elastic-toggle", title: "弹性滑动开关", subtitle: "Elastic Toggle Switch", category: "开关与选择",
@@ -43,5 +43,9 @@ SM_COMPONENTS.push(
   {
     id: "size-selector", title: "尺寸版本切换", subtitle: "Size / Tier Selector", category: "开关与选择",
     preview: `<div data-demo="size-sel" class="inline-flex gap-1.5 p-1 rounded-xl bg-zinc-200/70 dark:bg-white/[0.06]">${['S','M','L','XL'].map((s,i) => `<button class="size-btn w-9 h-8 rounded-lg text-xs font-medium transition ${i===1 ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 dark:text-zinc-400'}">${s}</button>`).join('')}</div>`
+  },
+  {
+    id: "selection-controls", title: "选择控件组", subtitle: "Checkbox, Radio & Switch", category: "开关与选择",
+    preview: `<!-- Lucian UX/UI Prompt #433 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#433 --><div class="u433" data-demo="selection-controls"> <div class="u433-g"> <label class="u433-row"><input class="u433-in" type="checkbox"><span class="u433-cb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></span>I agree to the terms</label> <div class="u433-rg" role="radiogroup" aria-label="Frequency"> <label class="u433-row"><input class="u433-in" type="radio" checked><span class="u433-rd" aria-hidden="true"></span>Daily</label> <label class="u433-row"><input class="u433-in" type="radio"><span class="u433-rd" aria-hidden="true"></span>Weekly</label> </div> <label class="u433-row u433-sw-row">Push notifications<input class="u433-in" type="checkbox" role="switch" checked><span class="u433-sw" aria-hidden="true"></span></label> </div> </div>`
   },
 );

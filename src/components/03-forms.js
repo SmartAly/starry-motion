@@ -1,4 +1,4 @@
-// 表单与输入（11）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 表单与输入（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "float-label", title: "浮动标签输入", subtitle: "Floating Label Input", category: "表单与输入",
@@ -43,5 +43,9 @@ SM_COMPONENTS.push(
   {
     id: "tag-creator", title: "快速添加标签", subtitle: "Quick Tag Input", category: "表单与输入",
  preview: `<div data-demo="tag-creator" class="w-52 flex flex-col gap-1.5"><div class="tag-pool flex flex-wrap gap-1"><span class="px-2 py-0.5 rounded-full text-[10px] bg-indigo-500/15 text-indigo-500">UI设计</span></div><input placeholder="回车添加新标签" class="w-full px-2.5 py-1.5 rounded-xl shadow-sm text-xs bg-white dark:bg-[#141418] text-zinc-900 dark:text-white focus:outline-none" /></div>`
+  },
+  {
+    id: "date-picker", title: "日期选择器", subtitle: "Date Picker", category: "表单与输入",
+    preview: `<!-- Lucian UX/UI Prompt #431 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#431 --><div class="u431" data-demo="date-picker"> <div class="u431-c"> <div class="u431-hd"><b aria-live="polite"></b><button type="button" class="u431-nav" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><button type="button" class="u431-nav" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div> <div class="u431-wk" aria-hidden="true"></div> <div class="u431-gw"><i class="u431-sel" aria-hidden="true"></i><div class="u431-g" role="grid" aria-label="Dates"></div></div> </div> <p class="u431-live" role="status"></p> </div>`
   },
 );

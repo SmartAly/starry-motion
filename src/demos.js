@@ -1387,4 +1387,347 @@ function bindDemos() {
       }
     });
   });
+
+  // 选择控件组（Lucian UX/UI Prompt #433 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#433）
+  document.querySelectorAll('[data-demo="selection-controls"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    var uid = 'u433' + Math.random().toString(36).slice(2, 7);
+    root.querySelectorAll('input[type="radio"]').forEach(function (r) { r.name = uid; });
+    var sw = root.querySelector('.u433-sw-row');
+    sw.addEventListener('pointerdown', function (e) { if (e.button === 0) sw.classList.add('is-press'); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { sw.addEventListener(t, function () { sw.classList.remove('is-press'); }); });
+    sw.querySelector('input').addEventListener('keydown', function (e) { if (e.key === ' ') sw.classList.add('is-press'); });
+    sw.querySelector('input').addEventListener('keyup', function () { sw.classList.remove('is-press'); });
+  });
+
+  // 语言选择器（Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448）
+  document.querySelectorAll('[data-demo="language-picker"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    var T = { changed: function (n) { return 'Language: ' + n; } };
+    var b = root.querySelector('.u448-b'), p = root.querySelector('.u448-p'), lb = root.querySelector('.u448-lb'), g = root.querySelector('.u448-g'), w = root.querySelector('.u448-w'), live = root.querySelector('.u448-live');
+    var os = [].slice.call(root.querySelectorAll('.u448-o')), cur = 0, act = 0;
+    var uid = 'u448' + Math.random().toString(36).slice(2, 7);
+    var cp = g.querySelector('.cp'); cp.id = uid + 'c'; g.querySelector('.clip').setAttribute('clip-path', 'url(#' + cp.id + ')');
+    p.id = uid + 'p'; b.setAttribute('aria-controls', p.id);
+    os.forEach(function (o, k) { o.id = uid + 'o' + k; o.setAttribute('aria-selected', String(k === cur)); });
+    function fit() { var s = lb.querySelector('span:not(.is-out)'); if (s) lb.style.width = s.offsetWidth + 'px'; }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    function setAct(k) {
+      act = (k + os.length) % os.length;
+      os.forEach(function (o, n) { o.classList.toggle('is-act', n === act); });
+      p.setAttribute('aria-activedescendant', os[act].id);
+    }
+    function open() { root.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); setAct(cur); p.focus({ preventScroll: true }); }
+    function close(back) {
+      root.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false');
+      os.forEach(function (o) { o.classList.remove('is-act'); });
+      if (back) b.focus({ preventScroll: true });
+    }
+    function pick(k) {
+      close(true);
+      if (k === cur) return;
+      cur = k;
+      os.forEach(function (o, n) { o.setAttribute('aria-selected', String(n === k)); });
+      var name = os[k].querySelector('span').textContent;
+      lb.querySelectorAll('.is-out').forEach(function (s) { s.remove(); });
+      var old = lb.querySelector('span'), s = document.createElement('span');
+      s.textContent = name; s.lang = os[k].lang; s.className = 'is-in';
+      old.classList.add('is-out'); lb.appendChild(s);
+      setTimeout(function () { if (old.isConnected) old.remove(); }, 420);
+      fit();
+      g.classList.remove('is-spin'); void g.offsetWidth; g.classList.add('is-spin');
+      live.textContent = T.changed(name);
+    }
+    b.addEventListener('click', function () { if (root.classList.contains('is-open')) close(); else open(); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    os.forEach(function (o, k) {
+      o.addEventListener('click', function () { pick(k); });
+      o.addEventListener('pointerenter', function () { if (root.classList.contains('is-open')) setAct(k); });
+    });
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setAct(act + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setAct(act - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setAct(0); }
+      else if (e.key === 'End') { e.preventDefault(); setAct(os.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(act); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'Tab') close();
+    });
+    function outside(e) {
+      if (!root.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
+      if (root.classList.contains('is-open') && !w.contains(e.target)) close();
+    }
+    document.addEventListener('pointerdown', outside, true);
+  });
+
+  // 日期选择器（Lucian UX/UI Prompt #431 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#431）
+  document.querySelectorAll('[data-demo="date-picker"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    var q = function (s) { return root.querySelector(s); };
+    var hdT = q('.u431-hd b'), navs = root.querySelectorAll('.u431-nav'), wk = q('.u431-wk'), grid = q('.u431-g'), selEl = q('.u431-sel'), live = q('.u431-live');
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var T = { head: '{M} {y}', aria: '{W}, {M} {d}, {y}', today: ', today' };
+    var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var WD = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    var WDF = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var first = new Date(today.getFullYear(), today.getMonth(), 1), last = new Date(today.getFullYear(), today.getMonth() + 4, 0);
+    var sel = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2), view = new Date(sel.getFullYear(), sel.getMonth(), 1);
+    wk.innerHTML = WD.map(function (w) { return '<span>' + w + '</span>'; }).join('');
+    function key(d) { return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); }
+    function fill(t, d) { return t.replace('{y}', d.getFullYear()).replace('{M}', MON[d.getMonth()]).replace('{d}', d.getDate()).replace('{W}', WDF[d.getDay()]); }
+    function btn(day) { return grid.querySelector('[data-day="' + day + '"]'); }
+    function inView(d) { return !!d && d.getFullYear() === view.getFullYear() && d.getMonth() === view.getMonth(); }
+    function moveSel(jump) {
+      var b = inView(sel) ? btn(sel.getDate()) : null;
+      selEl.classList.toggle('is-jump', !!jump);
+      if (b) { selEl.style.setProperty('--sx', b.offsetLeft + 'px'); selEl.style.setProperty('--sy', b.offsetTop + 'px'); }
+      selEl.style.setProperty('--ss', b ? 1 : 0);
+      if (jump) { void selEl.offsetWidth; selEl.classList.remove('is-jump'); }
+    }
+    function render(dir) {
+      var y = view.getFullYear(), m = view.getMonth(), off = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), html = '';
+      for (var i = 0; i < 42; i++) {
+        var day = i - off + 1;
+        if (day < 1 || day > n) { html += '<span role="gridcell"></span>'; continue; }
+        var d = new Date(y, m, day), isT = key(d) === key(today), ok = key(d) >= key(today) && key(d) <= key(last), isS = !!sel && key(d) === key(sel);
+        html += '<button type="button" role="gridcell" class="u431-d" data-day="' + day + '" tabindex="-1" aria-selected="' + isS + '"' + (isT ? ' aria-current="date"' : '') + ' aria-label="' + fill(T.aria, d) + (isT ? T.today : '') + '"' + (ok ? '' : ' disabled') + '>' + day + '</button>';
+      }
+      grid.innerHTML = html;
+      var focusDay = inView(sel) ? sel.getDate() : (inView(today) ? today.getDate() : 1), fb = btn(focusDay);
+      if (fb && !fb.disabled) fb.tabIndex = 0; else { var en = grid.querySelector('.u431-d:not(:disabled)'); if (en) en.tabIndex = 0; }
+      hdT.textContent = fill(T.head, view);
+      navs[0].disabled = key(view) <= key(first);
+      navs[1].disabled = view.getFullYear() * 12 + m >= last.getFullYear() * 12 + last.getMonth();
+      grid.classList.remove('is-l', 'is-r');
+      if (dir && !rm) { void grid.offsetWidth; grid.classList.add(dir > 0 ? 'is-l' : 'is-r'); }
+      moveSel(true);
+    }
+    function pick(d, focus) {
+      var prev = sel;
+      sel = d;
+      Array.prototype.forEach.call(grid.querySelectorAll('.u431-d'), function (b) { var on = +b.dataset.day === d.getDate(); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+      moveSel(!inView(prev));
+      if (!rm) { selEl.animate([{ borderRadius: '50%', filter: 'brightness(1.15)' }, { borderRadius: '50%', filter: 'none' }], { duration: 400 }); }
+      live.textContent = fill(T.aria, d);
+      if (focus) btn(d.getDate()).focus({ preventScroll: true });
+    }
+    function shift(n) {
+      var nv = new Date(view.getFullYear(), view.getMonth() + n, 1);
+      if (key(nv) < key(first) || key(nv) > key(last)) return false;
+      view = nv; render(n); return true;
+    }
+    navs[0].addEventListener('click', function () { shift(-1); });
+    navs[1].addEventListener('click', function () { shift(1); });
+    grid.addEventListener('click', function (e) { var b = e.target.closest('.u431-d'); if (b && !b.disabled) pick(new Date(view.getFullYear(), view.getMonth(), +b.dataset.day), false); });
+    grid.addEventListener('keydown', function (e) {
+      var b = e.target.closest('.u431-d');
+      if (!b) return;
+      var cur = new Date(view.getFullYear(), view.getMonth(), +b.dataset.day), nd = null;
+      var mv = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key];
+      if (mv) nd = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + mv);
+      else if (e.key === 'PageDown' || e.key === 'PageUp') nd = new Date(cur.getFullYear(), cur.getMonth() + (e.key === 'PageDown' ? 1 : -1), Math.min(cur.getDate(), 28));
+      else return;
+      e.preventDefault(); e.stopPropagation();
+      if (key(nd) < key(today)) nd = new Date(today);
+      if (key(nd) > key(last)) nd = new Date(last);
+      var dir = (nd.getFullYear() * 12 + nd.getMonth()) - (view.getFullYear() * 12 + view.getMonth());
+      if (dir) { view = new Date(nd.getFullYear(), nd.getMonth(), 1); render(dir); }
+      pick(nd, true);
+    });
+    render(0);
+  });
+
+  // 登机牌撕票（Lucian UX/UI Prompt #461 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#461）
+  document.querySelectorAll('[data-demo="boarding-pass"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    var card = root.querySelector('.u461-card'), stub = root.querySelector('.u461-stub'), live = root.querySelector('.u461-live');
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var T = { torn: 'Stub torn off', back: 'Stub reattached' };
+    (function () {
+      var svg = root.querySelector('.u461-bc'), x = 0, s = 7, out = '';
+      while (x < 57) { s = (s * 37 + 11) % 101; var w = s % 3 === 0 ? 2.2 : s % 5 === 0 ? 1.6 : 1; if (x + w > 58) break; out += '<rect x="' + x.toFixed(1) + '" y="0" width="' + w + '" height="30"/>'; x += w + (s % 2 ? 1.4 : 2); }
+      svg.innerHTML = out;
+    })();
+    function S() { return { v: 0, t: 0, s: 0 }; }
+    var rx = S(), ry = S(), nx = S(), ny = S(), hot = S(), cx = S(), sx = S(), sy = S(), sr = S();
+    var tilt = [rx, ry, nx, ny, hot], body = [cx], piece = [sx, sy, sr];
+    var torn = false, drag = null, moved = false, raf = 0, fast = false;
+    var REST = { x: 14, y: 16, r: -4, cx: -9 };
+    function step(p, k, c, dt) { var a = k * (p.t - p.v) - c * p.s; p.s += a * dt; p.v += p.s * dt; }
+    function still(list) { return list.every(function (p) { return Math.abs(p.t - p.v) < 0.01 && Math.abs(p.s) < 0.02; }); }
+    function paint() {
+      card.style.setProperty('--u461-rx', rx.v.toFixed(3));
+      card.style.setProperty('--u461-ry', ry.v.toFixed(3));
+      card.style.setProperty('--u461-nx', nx.v.toFixed(4));
+      card.style.setProperty('--u461-ny', ny.v.toFixed(4));
+      card.style.setProperty('--u461-hot', Math.max(0, Math.min(1, hot.v)).toFixed(3));
+      card.style.setProperty('--u461-cx', cx.v.toFixed(2));
+      stub.style.setProperty('--u461-sx', sx.v.toFixed(2) + 'px');
+      stub.style.setProperty('--u461-sy', sy.v.toFixed(2) + 'px');
+      stub.style.setProperty('--u461-sr', sr.v.toFixed(3) + 'deg');
+    }
+    function frame() {
+      raf = 0;
+      if (!root.isConnected) return;
+      for (var i = 0; i < 4; i++) {
+        tilt.forEach(function (p) { step(p, 110, 15, 1 / 240); });
+        body.forEach(function (p) { step(p, 170, 13, 1 / 240); });
+        piece.forEach(function (p) { if (drag && fast) step(p, 1400, 62, 1 / 240); else step(p, 240, 14, 1 / 240); });
+      }
+      paint();
+      if (!(still(tilt) && still(body) && still(piece))) raf = requestAnimationFrame(frame);
+    }
+    function kick() {
+      if (rm) { tilt.concat(body, piece).forEach(function (p) { p.v = p.t; p.s = 0; }); rx.v = ry.v = 0; paint(); return; }
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    root.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      if (!r.width) return;
+      var x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      var y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      var g = drag ? 0.3 : 1;
+      rx.t = -y * 9 * g; ry.t = x * 12 * g; nx.t = x; ny.t = y; hot.t = 1;
+      kick();
+    });
+    root.addEventListener('pointerleave', function () { rx.t = ry.t = nx.t = ny.t = hot.t = 0; kick(); });
+    function say(s) { live.textContent = s; }
+    function setTorn(on, quiet) {
+      torn = on;
+      root.classList.toggle('is-torn', on);
+      stub.setAttribute('aria-pressed', String(on));
+      sx.t = on ? REST.x : 0; sy.t = on ? REST.y : 0; sr.t = on ? REST.r : 0; cx.t = on ? REST.cx : 0;
+      if (!quiet) say(on ? T.torn : T.back);
+    }
+    stub.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var r = root.getBoundingClientRect();
+      drag = { x: e.clientX, y: e.clientY, k: root.offsetWidth / (r.width || 1), bx: sx.v, by: sy.v, free: torn, was: torn };
+      moved = false; fast = true;
+      try { stub.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
+      stub.classList.add('is-hold');
+      rx.t *= 0.3; ry.t *= 0.3;
+      kick();
+    });
+    stub.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = (e.clientX - drag.x) * drag.k, dy = (e.clientY - drag.y) * drag.k;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      if (!drag.free) {
+        var pull = Math.max(0, dx * 0.8 + dy * 0.6);
+        if (pull > 50) {
+          drag.free = true; fast = false;
+          cx.s -= 60;
+          say(T.torn);
+        } else {
+          sx.t = Math.max(-3, dx * 0.1); sy.t = dy * 0.06; sr.t = Math.min(14, pull * 0.24);
+        }
+      }
+      if (drag.free) { sx.t = drag.bx + dx; sy.t = drag.by + dy; sr.t = (drag.was ? REST.r : 4) + dx * 0.03; if (!drag.was) cx.t = REST.cx; }
+      kick();
+    });
+    function up() {
+      if (!drag) return;
+      var d = drag;
+      drag = null; fast = false;
+      stub.classList.remove('is-hold');
+      if (!d.free) setTorn(false, true);
+      else if (d.was && Math.hypot(sx.t, sy.t) < 34) setTorn(false);
+      else setTorn(true, true);
+      kick();
+    }
+    stub.addEventListener('pointerup', up);
+    stub.addEventListener('pointercancel', up);
+    stub.addEventListener('click', function () {
+      if (moved) { moved = false; return; }
+      if (!torn) { sr.s += 120; cx.s -= 50; }
+      setTorn(!torn);
+      kick();
+    });
+    paint();
+  });
+
+  // 工具执行批准（Lucian UX/UI Prompt #455 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#455）
+  document.querySelectorAll('[data-demo="tool-approval"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    var q = function (s) { return root.querySelector(s); };
+    var c = q('.u455-c'), full = q('.u455-full'), line = q('.u455-line'), lt = q('.u455-lt'), tag = q('.u455-tag');
+    var cb = q('.u455-cb'), ok = q('.u455-ok'), no = q('.u455-no');
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var T = { run: 'Running…', ok: '12 tests passed', no: 'Denied', always: 'Always' };
+    var W = 296, H = 44, gen = 0;
+    tag.textContent = T.always;
+    function later(fn, ms) { var g = gen; setTimeout(function () { if (root.isConnected && g === gen) fn(); }, ms); }
+    function fitLine() { c.style.width = Math.ceil(line.offsetWidth) + 'px'; }
+    function swap(text) {
+      if (rm || !lt.animate) { lt.textContent = text; fitLine(); return; }
+      lt.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 140, easing: 'ease-in' }).onfinish = function () {
+        if (!root.isConnected) return;
+        lt.textContent = text;
+        fitLine();
+        lt.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+      };
+    }
+    function collapse(state) {
+      gen += 1;
+      var had = c.contains(document.activeElement);
+      c.style.width = c.offsetWidth + 'px';
+      c.style.height = c.offsetHeight + 'px';
+      void c.offsetWidth;
+      c.dataset.s = state;
+      full.inert = true;
+      lt.textContent = state === 'no' ? T.no : T.run;
+      tag.hidden = !(cb.checked && state !== 'no');
+      c.style.height = H + 'px';
+      fitLine();
+      if (had) { c.tabIndex = -1; c.focus({ preventScroll: true }); }
+    }
+    function comeBack() {
+      gen += 1;
+      var had = document.activeElement === c;
+      cb.checked = false;
+      c.dataset.s = 'ask';
+      full.inert = false;
+      c.style.width = W + 'px';
+      c.style.height = full.offsetHeight + 'px';
+      if (had) ok.focus({ preventScroll: true });
+      c.removeAttribute('tabindex');
+      later(function () { c.style.width = ''; c.style.height = ''; }, 650);
+    }
+    ok.addEventListener('click', function () {
+      if (c.dataset.s !== 'ask') return;
+      collapse('run');
+      later(function () { c.dataset.s = 'ok'; swap(T.ok); }, 1500);
+      later(comeBack, 3600);
+    });
+    no.addEventListener('click', function () {
+      if (c.dataset.s !== 'ask') return;
+      collapse('no');
+      later(comeBack, 2800);
+    });
+  });
+
+  // 支付方式选择（Lucian UX/UI Prompt #443 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#443）
+  document.querySelectorAll('[data-demo="payment-methods"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    var ring = root.querySelector('.u443-ring'), cards = root.querySelectorAll('.u443-c'), radios = root.querySelectorAll('.u443-c input');
+    var uid = 'u443' + Math.random().toString(36).slice(2, 7);
+    radios.forEach(function (r) { r.name = uid; });
+    function sync() {
+      radios.forEach(function (r, i) {
+        cards[i].classList.toggle('is-sel', r.checked);
+        if (r.checked) ring.style.setProperty('--y', cards[i].offsetTop + 'px');
+      });
+    }
+    radios.forEach(function (r) { r.addEventListener('change', sync); });
+    sync();
+  });
 }

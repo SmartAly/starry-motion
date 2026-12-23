@@ -1,4 +1,4 @@
-// 卡片与内容（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 卡片与内容（13）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "tilt-card", title: "3D 光泽倾斜卡", subtitle: "3D Tilt Card", category: "卡片与内容",
@@ -47,5 +47,9 @@ SM_COMPONENTS.push(
   {
     id: "scratch-card", title: "刮刮卡涂层", subtitle: "Scratch Reveal Card", category: "卡片与内容",
  preview: `<div data-demo="scratch" class="relative w-48 h-16 rounded-xl bg-indigo-500/15 flex items-center justify-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300 overflow-hidden cursor-pointer"><i class="ph ph-confetti text-base"></i><span>恭喜获得 8 折券</span><div class="scratch-cover absolute inset-0 bg-zinc-300 dark:bg-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs transition-opacity duration-500">点击刮开涂层</div></div>`
+  },
+  {
+    id: "boarding-pass", title: "登机牌撕票", subtitle: "Boarding Pass", category: "卡片与内容",
+    preview: `<!-- Lucian UX/UI Prompt #461 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#461 --><div class="u461" data-demo="boarding-pass"> <div class="u461-scene"> <div class="u461-card" role="group" aria-label="Boarding pass"> <div class="u461-main"> <div class="u461-top u461-lay"> <span class="u461-mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.6 12c0-.85-.75-1.4-1.6-1.4h-5.1L9.9 3.4H7.6l2.5 7.2H5.4L3.7 8.5H2.1l.95 3.5-.95 3.5h1.6l1.7-2.1h4.7l-2.5 7.2h2.3l5-7.2H20c.85 0 1.6-.55 1.6-1.4z"/></svg></span> <span class="u461-k">Boarding pass</span> <span class="u461-fl">LC 1207</span> </div> <div class="u461-rt u461-lay"> <div class="u461-ap"><b>ICN</b><small>Seoul/Incheon</small></div> <div class="u461-pa" aria-hidden="true"> <svg class="u461-arc" viewBox="0 0 60 30" preserveAspectRatio="none"><path d="M3 27C14 6 46 6 57 27"/></svg> <span class="u461-pl"><svg viewBox="0 0 24 24"><path d="M21.6 12c0-.85-.75-1.4-1.6-1.4h-5.1L9.9 3.4H7.6l2.5 7.2H5.4L3.7 8.5H2.1l.95 3.5-.95 3.5h1.6l1.7-2.1h4.7l-2.5 7.2h2.3l5-7.2H20c.85 0 1.6-.55 1.6-1.4z"/></svg></span> </div> <div class="u461-ap"><b>CJU</b><small>Jeju</small></div> </div> <div class="u461-fd u461-lay"> <div><span>Date</span><b>11.28</b></div> <div><span>Boards</span><b>09:40</b></div> <div><span>Gate</span><b>12</b></div> </div> <i class="u461-sh"></i><i class="u461-gl"></i> </div> <button type="button" class="u461-stub" aria-label="Tear off seat stub" aria-pressed="false"> <i class="u461-perf" aria-hidden="true"></i> <span class="u461-sb u461-lay" aria-hidden="true"><span>Seat</span><b>14A</b><em>LC 1207</em><svg class="u461-bc" viewBox="0 0 58 30"></svg></span> <i class="u461-sh"></i><i class="u461-gl"></i><i class="u461-ring"></i> </button> </div> </div> <p class="u461-live" role="status"></p> </div>`
   },
 );

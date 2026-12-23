@@ -1,4 +1,4 @@
-// 导航与标签（10）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 导航与标签（11）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "pill-tabs", title: "滑块分段器", subtitle: "Sliding Pill Tabs", category: "导航与标签",
@@ -39,5 +39,9 @@ SM_COMPONENTS.push(
   {
     id: "pagination-dots", title: "分页指示器", subtitle: "Pagination Indicator", category: "导航与标签",
     preview: `<div data-demo="page-dots" class="flex items-center gap-2">${[0,1,2,3].map(i => `<button class="pdot h-2 rounded-full transition-all duration-300 ${i===0 ? 'w-6 bg-indigo-500' : 'w-2 bg-zinc-300 dark:bg-zinc-700'}"></button>`).join('')}</div>`
+  },
+  {
+    id: "language-picker", title: "语言选择器", subtitle: "Language Picker", category: "导航与标签",
+    preview: `<!-- Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 --><div class="u448" data-demo="language-picker"> <div class="u448-w"> <button type="button" class="u448-b" aria-haspopup="listbox" aria-expanded="false"> <span class="u448-g" aria-hidden="true"><svg viewBox="0 0 22 22"><defs><clipPath class="cp"><circle cx="11" cy="11" r="8.6"/></clipPath></defs><circle cx="11" cy="11" r="8.6"/><g class="clip"><g class="mer"><path d="M-13 2.4c-4.2 2.6-4.2 14.6 0 17.2M-13 2.4c4.2 2.6 4.2 14.6 0 17.2M-5 2.4c-4.2 2.6-4.2 14.6 0 17.2M-5 2.4c4.2 2.6 4.2 14.6 0 17.2M3 2.4c-4.2 2.6-4.2 14.6 0 17.2M3 2.4c4.2 2.6 4.2 14.6 0 17.2M11 2.4c-4.2 2.6-4.2 14.6 0 17.2M11 2.4c4.2 2.6 4.2 14.6 0 17.2M19 2.4c-4.2 2.6-4.2 14.6 0 17.2M19 2.4c4.2 2.6 4.2 14.6 0 17.2M27 2.4c-4.2 2.6-4.2 14.6 0 17.2M27 2.4c4.2 2.6 4.2 14.6 0 17.2"/></g><path d="M2.6 8.2h16.8M2.6 13.8h16.8"/></g></svg></span> <span class="u448-lb"><span lang="ko">한국어</span></span> <svg class="u448-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6l3-3"/></svg> </button> <ul class="u448-p" role="listbox" aria-label="Language" tabindex="-1"> <li class="u448-o" role="option" lang="ko" data-code="KO" style="--i:0"><span>한국어</span><em>KO</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li> <li class="u448-o" role="option" lang="en" data-code="EN" style="--i:1"><span>English</span><em>EN</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li> <li class="u448-o" role="option" lang="ja" data-code="JA" style="--i:2"><span>日本語</span><em>JA</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li> <li class="u448-o" role="option" lang="zh-Hans" data-code="ZH" style="--i:3"><span>简体中文</span><em>ZH</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li> <li class="u448-o" role="option" lang="es" data-code="ES" style="--i:4"><span>Español</span><em>ES</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li> </ul> </div> <p class="u448-live" role="status"></p> </div>`
   },
 );

@@ -1,4 +1,4 @@
-// 反馈与加载（13）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 反馈与加载（14）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "dynamic-island", title: "灵动岛展开", subtitle: "Dynamic Island", category: "反馈与加载",
@@ -51,5 +51,9 @@ SM_COMPONENTS.push(
   {
     id: "delete-dialog", title: "删除确认弹窗", subtitle: "Delete Confirm Dialog", category: "反馈与加载",
     preview: `<!-- Lucian UX/UI Prompt #436 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#436 --><div class="u436" data-demo="delete-dialog"><div class="u436-d" role="alertdialog" tabindex="-1"><div class="u436-ic" aria-hidden="true"></div><h3>Delete this project?</h3><p>All files in ‘Spring Campaign Landing’ will be deleted. This can’t be undone.</p><div class="u436-bs"><button type="button" class="u436-no">Cancel</button><button type="button" class="u436-ok">Delete</button></div></div><p class="u436-live" role="status"></p></div>`
+  },
+  {
+    id: "tool-approval", title: "工具执行批准", subtitle: "Tool Call Approval", category: "反馈与加载",
+    preview: `<!-- Lucian UX/UI Prompt #455 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#455 --><div class="u455" data-demo="tool-approval"> <div class="u455-c" data-s="ask" role="group" aria-label="Approve command"> <div class="u455-full"> <div class="u455-hd"> <span class="u455-tl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 8 4 4-4 4M12.5 16.5h5"/></svg></span> <span class="u455-tt"><b>Run terminal command</b><small>The agent wants to run this</small></span> </div> <div class="u455-cd"><span aria-hidden="true">$</span><code>npm test</code></div> <div class="u455-ft"> <label class="u455-al"><input type="checkbox" class="u455-cb"><span class="u455-bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>Always allow</label> <button type="button" class="u455-b u455-no">Deny</button> <button type="button" class="u455-b u455-ok">Allow</button> </div> </div> <p class="u455-line" role="status"> <span class="u455-li" aria-hidden="true"><i class="u455-sp"></i><span class="u455-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="u455-xx"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span></span> <code class="u455-lc">npm test</code><span class="u455-lt"></span><span class="u455-tag" hidden></span> </p> </div> </div>`
   },
 );
