@@ -15,7 +15,7 @@ const demoJS = {};
 {
   const lines = demos.split('\n');
   for (let i = 0; i < lines.length; i++) {
-    const m = lines[i].match(/^ {2}document\.querySelectorAll\('\[data-demo="([^"]+)"\]'\)/);
+    const m = lines[i].match(/^ {2}document\.querySelectorAll\('\[data-demo="([^"]+)"\][^']*'\)/);
     if (!m) continue;
     let j = i;
     while (j < lines.length && lines[j] !== '  });') j++;

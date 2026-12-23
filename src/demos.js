@@ -28,6 +28,8 @@ function initPillTabs() {
   });
 }
 
+const REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function bindDemos() {
   // 磁吸按钮
   document.querySelectorAll('[data-demo="magnetic"]').forEach(btn => {
@@ -71,8 +73,25 @@ function bindDemos() {
         if (done) { done = false; label.innerHTML = '<i class="ph ph-trash"></i> 按住确认删除'; }
       }
     };
-    const start = () => { holding = true; if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
-    const stop = () => { holding = false; if (!raf && p > 0) raf = requestAnimationFrame(tick); };
+    const start = () => {
+      if (REDUCE_MOTION) {
+        holding = true;
+        set(1);
+        if (!done) { done = true; label.innerHTML = '<i class="ph ph-check"></i> 已删除'; }
+        return;
+      }
+      holding = true;
+      if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
+    };
+    const stop = () => {
+      holding = false;
+      if (REDUCE_MOTION) {
+        set(0);
+        if (done) { done = false; label.innerHTML = '<i class="ph ph-trash"></i> 按住确认删除'; }
+        return;
+      }
+      if (!raf && p > 0) raf = requestAnimationFrame(tick);
+    };
     btn.addEventListener('pointerdown', e => { if (e.button === 0) { btn.setPointerCapture(e.pointerId); start(); } });
     btn.addEventListener('pointerup', stop);
     btn.addEventListener('pointercancel', stop);
@@ -682,6 +701,7 @@ function bindDemos() {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
         card.style.transform = `rotateX(${((py / rect.height) - 0.5) * -18}deg) rotateY(${((px / rect.width) - 0.5) * 18}deg) scale(1.03)`;
         card.style.setProperty('--mx', `${px}px`);
         card.style.setProperty('--my', `${py}px`);
@@ -802,14 +822,22 @@ function bindDemos() {
     const secEl = clock.querySelector('.clk-sec');
     let sec = 42;
     let min = 9;
+    const pendingTimers = new WeakMap();
     const flipEl = (el, nextVal) => {
+      const prev = pendingTimers.get(el);
+      if (prev) clearTimeout(prev);
+      if (REDUCE_MOTION) {
+        el.textContent = String(nextVal).padStart(2, '0');
+        return;
+      }
       el.classList.remove('is-flipping');
       void el.offsetWidth;
       el.classList.add('is-flipping');
-      setTimeout(() => { el.textContent = String(nextVal).padStart(2, '0'); }, 220);
+      const tid = setTimeout(() => { pendingTimers.delete(el); if (el.isConnected) el.textContent = String(nextVal).padStart(2, '0'); }, 220);
+      pendingTimers.set(el, tid);
     };
     const tick = () => {
-      if (!clock.isConnected) { clearInterval(timer); return; }
+      if (!clock.isConnected) { clearInterval(timer); clearTimeout(pendingTimers.get(minEl)); clearTimeout(pendingTimers.get(secEl)); return; }
       sec++;
       if (sec >= 60) {
         sec = 0;
@@ -951,9 +979,13 @@ function bindDemos() {
     w.dataset.bound = '1';
     const el = w.querySelector('.tw-word');
     const words = ['更生动','更优雅','更细腻'];
+    if (REDUCE_MOTION) {
+      el.textContent = words[0];
+      return;
+    }
     let wi = 0, ci = 0;
-    setInterval(() => {
-      if (!w.isConnected) return;
+    const timer = setInterval(() => {
+      if (!w.isConnected) { clearInterval(timer); return; }
       el.textContent = words[wi].slice(0, ++ci);
       if (ci > words[wi].length + 4) { ci = 0; wi = (wi + 1) % words.length; }
     }, 220);
@@ -965,13 +997,22 @@ function bindDemos() {
     btn.dataset.bound = '1';
     const target = 'STARRY MOTION';
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    btn.addEventListener('mouseenter', () => {
+    let iv = 0;
+    const run = () => {
+      if (iv) { clearInterval(iv); iv = 0; }
+      if (REDUCE_MOTION) {
+        btn.textContent = target;
+        return;
+      }
       let it = 0;
-      const iv = setInterval(() => {
+      iv = setInterval(() => {
+        if (!btn.isConnected) { clearInterval(iv); iv = 0; return; }
         btn.textContent = target.split('').map((ch, i) => i < it ? ch : (ch === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)])).join('');
-        if (it++ >= target.length) clearInterval(iv);
+        if (it++ >= target.length) { clearInterval(iv); iv = 0; }
       }, 35);
-    });
+    };
+    btn.addEventListener('mouseenter', run);
+    btn.addEventListener('click', run);
   });
 
   // 剧透遮罩
@@ -1075,6 +1116,10 @@ function bindDemos() {
     let raf = 0;
     wrap.querySelector('.counter-replay').addEventListener('click', () => {
       cancelAnimationFrame(raf);
+      if (REDUCE_MOTION) {
+        valEl.textContent = (12840).toLocaleString();
+        return;
+      }
       const start = performance.now();
       const step = now => {
         const t = Math.min((now - start) / 850, 1);
