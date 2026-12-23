@@ -891,9 +891,9 @@ function bindDemos() {
       // max-width 的 spring 过冲在收起时被内容最小宽度吃掉，用 scale 补回双向弹性
       b.animate(
         expanded
-          ? [{ transform: 'scale(0.96)' }, { transform: 'scale(1.03)', offset: 0.55 }, { transform: 'scale(1)' }]
-          : [{ transform: 'scale(1.02)' }, { transform: 'scale(0.94)', offset: 0.5 }, { transform: 'scale(1)' }],
-        { duration: 620, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
+          ? [{ transform: 'scale(0.92, 0.88)' }, { transform: 'scale(1.06, 1.12)', offset: 0.5 }, { transform: 'scale(0.99, 0.98)', offset: 0.75 }, { transform: 'scale(1, 1)' }]
+          : [{ transform: 'scale(1.04, 1.08)' }, { transform: 'scale(0.9, 0.86)', offset: 0.45 }, { transform: 'scale(1.02, 1.03)', offset: 0.72 }, { transform: 'scale(1, 1)' }],
+        { duration: 700, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
       );
     });
   });
