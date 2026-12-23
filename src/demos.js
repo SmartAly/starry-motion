@@ -887,7 +887,14 @@ function bindDemos() {
     if (b.dataset.bound === '1') return;
     b.dataset.bound = '1';
     b.addEventListener('click', () => {
-      b.classList.toggle('is-expanded');
+      const expanded = b.classList.toggle('is-expanded');
+      // max-width 的 spring 过冲在收起时被内容最小宽度吃掉，用 scale 补回双向弹性
+      b.animate(
+        expanded
+          ? [{ transform: 'scale(0.96)' }, { transform: 'scale(1.03)', offset: 0.55 }, { transform: 'scale(1)' }]
+          : [{ transform: 'scale(1.02)' }, { transform: 'scale(0.94)', offset: 0.5 }, { transform: 'scale(1)' }],
+        { duration: 620, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
+      );
     });
   });
 
