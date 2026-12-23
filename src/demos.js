@@ -1240,19 +1240,49 @@ function bindDemos() {
     });
   });
 
-  // 支付完成勾环（原样式胶囊按钮，点击图标弹跳描绘感反馈）
+  // 支付完成勾环（原样式胶囊不变，点击跑完整序列，可重复点击重播）
   document.querySelectorAll('[data-demo="pay-ok"]').forEach(btn => {
     if (btn.dataset.bound === '1') return;
     btn.dataset.bound = '1';
     const icon = btn.querySelector('.pay-ok-icon');
+    const label = btn.querySelector('.pay-ok-label');
+    let timers = [];
     btn.addEventListener('click', () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      btn.getAnimations().forEach(a => a.cancel());
       icon.classList.remove('is-pop');
-      void icon.offsetWidth;
-      icon.classList.add('is-pop');
+      btn.classList.remove('is-paying', 'is-shine');
+      if (REDUCE_MOTION) {
+        label.textContent = '支付成功';
+        return;
+      }
+      // 阶段一：圆环描绘 + 文案「支付中」，胶囊轻压
+      label.textContent = '支付中';
+      void btn.offsetWidth;
+      btn.classList.add('is-paying');
       btn.animate(
-        [{ transform: 'scale(0.96)' }, { transform: 'scale(1.04)', offset: 0.55 }, { transform: 'scale(1)' }],
-        { duration: 520, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
+        [{ transform: 'scale(0.97)' }, { transform: 'scale(0.98)' }],
+        { duration: 600, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' }
       );
+      // 阶段二：对勾落点（约 920ms）→ 文案切换 + 图标弹跳
+      timers.push(setTimeout(() => {
+        label.textContent = '支付成功';
+        icon.classList.add('is-pop');
+      }, 920));
+      // 阶段三：胶囊 spring 弹跳 + 微光扫过
+      timers.push(setTimeout(() => {
+        btn.classList.add('is-shine');
+        btn.animate(
+          [{ transform: 'scale(0.98)' }, { transform: 'scale(1.06)', offset: 0.5 }, { transform: 'scale(1)' }],
+          { duration: 560, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
+        );
+      }, 950));
+      // 收尾清理，回到可重播终态
+      timers.push(setTimeout(() => {
+        btn.classList.remove('is-paying', 'is-shine');
+        icon.classList.remove('is-pop');
+      }, 1750));
     });
   });
 }
