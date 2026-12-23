@@ -14,7 +14,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "progress-download", title: "进度下载按钮", subtitle: "Progress Download", category: "按钮",
-    preview: `<button data-demo="prog-dl" class="relative overflow-hidden w-40 h-10 rounded-full text-xs font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-md"><span class="dl-fill absolute inset-0 bg-emerald-500 origin-left scale-x-0"></span><span class="relative z-10 dl-label inline-flex items-center gap-1.5"><i class="ph ph-download-simple"></i> 下载资源</span></button>`
+    preview: `<button data-demo="prog-dl" class="relative overflow-hidden w-40 h-10 rounded-full text-xs font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-md"><span class="dl-fill absolute inset-0 bg-emerald-500 origin-left scale-x-0"></span><span class="relative z-10 dl-label inline-flex items-center gap-1.5"><i class="ph ph-download-simple"></i> 下载资源</span></button>`
   },
   {
     id: "plane-send", title: "纸飞机发送", subtitle: "Paper Plane Send", category: "按钮",
@@ -30,7 +30,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "text-roller-btn", title: "文字滚轮按钮", subtitle: "Text Roller Button", category: "按钮",
-    preview: `<button data-demo="roller-btn" class="group relative h-10 w-36 overflow-hidden rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium"><span class="flex flex-col transition-transform duration-500 group-hover:-translate-y-10"><span class="h-10 flex items-center justify-center">悬停查看</span><span class="h-10 flex items-center justify-center gap-1 text-indigo-400 dark:text-indigo-600">立即前往 <i class="ph ph-arrow-right"></i></span></span></button>`
+    preview: `<button data-demo="roller-btn" class="group relative h-10 w-36 overflow-hidden rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-medium"><span class="flex flex-col transition-transform duration-500 group-hover:-translate-y-10"><span class="h-10 flex items-center justify-center">悬停查看</span><span class="h-10 flex items-center justify-center gap-1 text-indigo-400 dark:text-indigo-600">立即前往 <i class="ph ph-arrow-right"></i></span></span></button>`
   },
   {
     id: "split-action", title: "拆分执行按钮", subtitle: "Split Action Button", category: "按钮",
@@ -42,10 +42,10 @@ SM_COMPONENTS.push(
   },
   {
     id: "shimmer-cta", title: "流光边框 CTA", subtitle: "Shimmer Border CTA", category: "按钮",
-    preview: `<div class="shimmer-border-wrap rounded-full"><button data-demo="shimmer-cta" class="relative z-10 inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-white dark:bg-[#111116] text-xs font-semibold text-slate-900 dark:text-white active:scale-95 transition"><i class="ph ph-sparkle text-indigo-500"></i> 立即升级</button></div>`
+    preview: `<div class="shimmer-border-wrap rounded-full"><button data-demo="shimmer-cta" class="relative z-10 inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-white dark:bg-[#141418] text-xs font-semibold text-zinc-900 dark:text-white active:scale-95 transition"><i class="ph ph-sparkle text-indigo-500"></i> 立即升级</button></div>`
   },
   {
     id: "slide-unlock", title: "滑动确认解锁", subtitle: "Slide to Unlock", category: "按钮",
-    preview: `<div data-demo="slide-unlock" class="relative w-52 h-11 rounded-full bg-slate-200 dark:bg-white/[0.08] p-1 flex items-center select-none overflow-hidden touch-none"><span class="unlock-fill absolute inset-0 bg-emerald-500/20 dark:bg-emerald-500/25 pointer-events-none"></span><span class="unlock-text relative z-10 w-full text-center text-[11px] font-medium text-slate-500 dark:text-zinc-400 pointer-events-none transition-opacity duration-200">向右滑动解锁</span><button type="button" class="unlock-knob absolute left-1 z-20 w-9 h-9 rounded-full bg-white dark:bg-indigo-500 text-slate-800 dark:text-white shadow-md flex items-center justify-center text-sm cursor-grab active:cursor-grabbing"><i class="ph ph-arrow-right"></i></button></div>`
+    preview: `<div data-demo="slide-unlock" class="relative w-52 h-11 rounded-full bg-zinc-200 dark:bg-white/[0.08] p-1 flex items-center select-none overflow-hidden touch-none"><span class="unlock-fill absolute inset-0 bg-emerald-500/20 dark:bg-emerald-500/25 pointer-events-none"></span><span class="unlock-text relative z-10 w-full text-center text-[11px] font-medium text-zinc-500 dark:text-zinc-400 pointer-events-none transition-opacity duration-200">向右滑动解锁</span><button type="button" class="unlock-knob absolute left-1 z-20 w-9 h-9 rounded-full bg-white dark:bg-indigo-500 text-zinc-800 dark:text-white shadow-md flex items-center justify-center text-sm cursor-grab active:cursor-grabbing"><i class="ph ph-arrow-right"></i></button></div>`
   },
 );

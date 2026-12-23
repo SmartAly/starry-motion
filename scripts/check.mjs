@@ -3,7 +3,8 @@
 // 2. 分类名称与数量匹配 src/app.js 中定义的 9 大分类
 // 3. src/demos.js 中的每个 data-demo 区块均符合 build.mjs 的抽取规则且完整闭合
 // 4. 组件 preview 中的每个交互式 data-demo 均能被抽入 SM_DEMO_JS（纯 CSS 键需在白名单登记）
-// 5. index.html 存在且包含预期结构、无未替换的 <!--SM: 占位符
+// 5. 轻量色彩系统规范告警：检测同组件混用 slate/zinc 及未登记的暗色表面硬编码 hex
+// 6. index.html 存在且包含预期结构、无未替换的 <!--SM: 占位符
 // 用法：node scripts/check.mjs
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -28,6 +29,15 @@ const PURE_CSS_DEMO_ALLOWLIST = new Set([
   'palette',      // theme-palette（主题色盘切换）
 ]);
 
+// 已登记的 3 阶暗色表面 Token（见 COLORS.md）及保留的对比色例外
+const ALLOWED_DARK_SURFACE_HEX = new Set([
+  '#0a0a0d', // --sm-bg（舞台底色）
+  '#141418', // --sm-surface（卡片/控件表面）
+  '#18181f', // --sm-surface-elevated（浮层/弹层表面）
+  '#040405', // 外壳极深黑底 / 边框例外
+  '#27272a', // zinc-800（如 .elastic-switch 轨道）
+]);
+
 // 与 build.mjs 保持完全一致的 data-demo 区块匹配正则（支持后代选择器，如 [data-demo="chips"] .chip-btn）
 const DEMO_SELECTOR_RE = /^ {2}document\.querySelectorAll\('\[data-demo="([^"]+)"\][^']*'\)/;
 
@@ -40,7 +50,7 @@ if (!catMatch) {
 const allCategories = catMatch ? vm.runInNewContext(catMatch[1]) : [];
 const contentCategories = allCategories.filter(c => c !== '全部' && c !== '已收藏');
 
-// —— 2. 加载 src/globals.js 与 src/components/*.js，校验组件注册表 ——
+// —— 2. 加载 src/globals.js 与 src/components/*.js，校验组件注册表与色彩规范 ——
 const globalsPath = join(root, 'src/globals.js');
 if (!existsSync(globalsPath)) {
   errors.push('缺少 src/globals.js');
@@ -84,6 +94,8 @@ const dupIds = new Set();
 const categoryCounts = Object.fromEntries(contentCategories.map(c => [c, 0]));
 const unknownCategories = new Set();
 const previewDemoKeys = new Set();
+const mixedNeutralIds = [];
+const unregisteredDarkHexes = [];
 
 for (const item of components) {
   if (!item || typeof item.id !== 'string' || !item.id.trim()) {
@@ -113,6 +125,21 @@ for (const item of components) {
     for (const m of item.preview.matchAll(/data-demo="([^"]+)"/g)) {
       previewDemoKeys.add(m[1]);
     }
+
+    // 色彩规范告警 1：同一组件内混用 slate 与 zinc
+    const hasSlate = /\b(?:dark:|hover:|focus:|active:|group-hover:)*(?:bg|text|border|ring|from|via|to|fill|stroke|divide|placeholder)-slate-/.test(item.preview);
+    const hasZinc = /\b(?:dark:|hover:|focus:|active:|group-hover:)*(?:bg|text|border|ring|from|via|to|fill|stroke|divide|placeholder)-zinc-/.test(item.preview);
+    if (hasSlate && hasZinc) {
+      mixedNeutralIds.push(item.id);
+    }
+
+    // 色彩规范告警 2：暗色表面使用未登记的 hex（dark:bg-[#xxxxxx]）
+    for (const m of item.preview.matchAll(/dark:bg-\[(#[0-9a-fA-F]{6})\]/g)) {
+      const hex = m[1].toLowerCase();
+      if (!ALLOWED_DARK_SURFACE_HEX.has(hex)) {
+        unregisteredDarkHexes.push(`${item.id}: ${hex}`);
+      }
+    }
   }
 }
 
@@ -126,6 +153,17 @@ if (unknownCategories.size > 0) {
 const totalCounted = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
 if (components.length > 0 && contentCategories.length > 0 && totalCounted !== components.length) {
   errors.push(`分类计数之和 (${totalCounted}) 与组件总数 (${components.length}) 不一致`);
+}
+
+if (mixedNeutralIds.length > 0) {
+  warnings.push(
+    `有 ${mixedNeutralIds.length} 个组件混用了 slate 与 zinc（建议运行 node scripts/migrate-colors.mjs 统一到 zinc）: ${mixedNeutralIds.slice(0, 10).join(', ')}${mixedNeutralIds.length > 10 ? ' ...' : ''}`
+  );
+}
+if (unregisteredDarkHexes.length > 0) {
+  warnings.push(
+    `检测到未在 3 阶暗色表面 Token 登记的 dark:bg-[#...] 色值: ${[...new Set(unregisteredDarkHexes)].join(', ')}`
+  );
 }
 
 // —— 3. 校验 src/demos.js 抽取逻辑（与 build.mjs 一致） ——
@@ -205,4 +243,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('\nPASS: 所有一致性与交互抽取校验通过。');
+console.log('\nPASS: 所有一致性、交互抽取与色彩规范校验完成。');

@@ -6,11 +6,11 @@ SM_COMPONENTS.push(
   },
   {
     id: "activity-rings", title: "环形进度活动环", subtitle: "Activity Rings", category: "数据与图表",
-    preview: `<svg data-demo="activity-rings" class="cursor-pointer" width="68" height="68" viewBox="0 0 64 64" title="点击重播"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="5"/><circle class="activity-ring-progress ring-outer" cx="32" cy="32" r="24" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151" data-target="36" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="5"/><circle class="activity-ring-progress ring-inner" cx="32" cy="32" r="16" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" data-target="22" transform="rotate(-90 32 32)"/></svg>`
+    preview: `<svg data-demo="activity-rings" class="cursor-pointer" width="68" height="68" viewBox="0 0 64 64" title="点击重播"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" class="text-zinc-200 dark:text-white/10" stroke-width="5"/><circle class="activity-ring-progress ring-outer" cx="32" cy="32" r="24" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151" data-target="36" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" class="text-zinc-200 dark:text-white/10" stroke-width="5"/><circle class="activity-ring-progress ring-inner" cx="32" cy="32" r="16" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" data-target="22" transform="rotate(-90 32 32)"/></svg>`
   },
   {
     id: "rolling-counter", title: "滚动数字计数器", subtitle: "Rolling Counter", category: "数据与图表",
-    preview: `<div class="flex flex-col items-center gap-2" data-demo="counter"><div class="counter-val font-mono text-2xl font-bold text-slate-900 dark:text-white">12,840</div><button class="counter-replay px-3 py-1 rounded-full text-[11px] bg-slate-200/80 dark:bg-white/[0.08] text-slate-700 dark:text-zinc-200">重播数字滚动</button></div>`
+    preview: `<div class="flex flex-col items-center gap-2" data-demo="counter"><div class="counter-val font-mono text-2xl font-bold text-zinc-900 dark:text-white">12,840</div><button class="counter-replay px-3 py-1 rounded-full text-[11px] bg-zinc-200/80 dark:bg-white/[0.08] text-zinc-700 dark:text-zinc-200">重播数字滚动</button></div>`
   },
   {
     id: "trend-line", title: "交互折线趋势", subtitle: "Interactive Sparkline", category: "数据与图表",
@@ -18,11 +18,11 @@ SM_COMPONENTS.push(
   },
   {
     id: "pie-donut", title: "饼图环形图切换", subtitle: "Pie / Donut Toggle", category: "数据与图表",
-    preview: `<button data-demo="pie-donut" data-mode="donut" class="flex items-center gap-3 cursor-pointer"><svg width="56" height="56" viewBox="0 0 36 36"><circle class="pie-donut-seg" cx="18" cy="18" r="12" fill="none" stroke="#6366f1" stroke-width="8" stroke-dasharray="52 75"/><circle class="pie-donut-seg" cx="18" cy="18" r="12" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="23 75" stroke-dashoffset="-52"/></svg><span class="pd-label text-xs font-medium text-slate-600 dark:text-zinc-300">环形图</span></button>`
+    preview: `<button data-demo="pie-donut" data-mode="donut" class="flex items-center gap-3 cursor-pointer"><svg width="56" height="56" viewBox="0 0 36 36"><circle class="pie-donut-seg" cx="18" cy="18" r="12" fill="none" stroke="#6366f1" stroke-width="8" stroke-dasharray="52 75"/><circle class="pie-donut-seg" cx="18" cy="18" r="12" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="23 75" stroke-dashoffset="-52"/></svg><span class="pd-label text-xs font-medium text-zinc-600 dark:text-zinc-300">环形图</span></button>`
   },
   {
     id: "heatmap-grid", title: "贡献热力格", subtitle: "Contribution Heatmap", category: "数据与图表",
-    preview: `<div class="grid grid-cols-7 gap-1">${[1,2,3,2,4,3,1,0,3,4,2,1,3,2].map(v => `<span class="w-3.5 h-3.5 rounded-sm ${['bg-slate-200 dark:bg-white/[0.06]','bg-emerald-200 dark:bg-emerald-900','bg-emerald-300 dark:bg-emerald-700','bg-emerald-400 dark:bg-emerald-500','bg-emerald-500 dark:bg-emerald-400'][v]}"></span>`).join('')}</div>`
+    preview: `<div class="grid grid-cols-7 gap-1">${[1,2,3,2,4,3,1,0,3,4,2,1,3,2].map(v => `<span class="w-3.5 h-3.5 rounded-sm ${['bg-zinc-200 dark:bg-white/[0.06]','bg-emerald-200 dark:bg-emerald-900','bg-emerald-300 dark:bg-emerald-700','bg-emerald-400 dark:bg-emerald-500','bg-emerald-500 dark:bg-emerald-400'][v]}"></span>`).join('')}</div>`
   },
   {
     id: "gauge-needle", title: "仪表盘指针", subtitle: "Gauge Meter", category: "数据与图表",
@@ -38,6 +38,6 @@ SM_COMPONENTS.push(
   },
   {
     id: "live-orders", title: "实时订单滚动", subtitle: "Live Order Ticker", category: "数据与图表",
-    preview: `<div class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#141418] border border-slate-200 dark:border-white/[0.1] flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-slate-700 dark:text-zinc-200">新订单 · 专业版年付</span></div>`
+    preview: `<div class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#141418] border border-zinc-200 dark:border-white/[0.1] flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-zinc-700 dark:text-zinc-200">新订单 · 专业版年付</span></div>`
   },
 );

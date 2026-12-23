@@ -4,7 +4,7 @@ const CATEGORIES = ['全部', '按钮', '开关与选择', '表单与输入', '�
 const COMPONENTS = SM_COMPONENTS;
 function getPreviewHTML(id) {
   const c = COMPONENTS.find(x => x.id === id);
-  return c ? c.preview : `<span class="text-xs text-slate-400">${id}</span>`;
+  return c ? c.preview : `<span class="text-xs text-zinc-400">${id}</span>`;
 }
 
 let activeCategory = '全部';
@@ -69,8 +69,8 @@ function renderFilters() {
         : COMPONENTS.filter(c => c.category === cat).length;
     return `<button data-cat="${cat}" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 ${
       active
-        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-        : 'bg-white/75 dark:bg-white/[0.06] text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.1]'
+        ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm'
+        : 'bg-white/75 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:bg-zinc-100 dark:hover:bg-white/[0.1]'
     }">${cat} <span class="opacity-65 ml-0.5">${count}</span></button>`;
   }).join('');
 
@@ -104,13 +104,13 @@ function renderGrid() {
   grid.innerHTML = filtered.map((item, idx) => {
     const isFav = favorites.includes(item.id);
     return `
-      <article class="motion-card rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-surface/90 shadow-sm overflow-hidden flex flex-col hover:border-slate-300 dark:hover:border-white/[0.16] transition" style="animation-delay: ${Math.min(idx * 15, 240)}ms">
-        <div class="preview-stage relative h-[190px] w-full flex items-center justify-center p-4 bg-slate-100/75 dark:bg-[#0a0a0d] border-b border-slate-200/70 dark:border-white/[0.06] overflow-hidden" data-stage-id="${item.id}">
+      <article class="motion-card rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-surface/90 shadow-sm overflow-hidden flex flex-col hover:border-zinc-300 dark:hover:border-white/[0.16] transition" style="animation-delay: ${Math.min(idx * 15, 240)}ms">
+        <div class="preview-stage relative h-[190px] w-full flex items-center justify-center p-4 bg-zinc-100/75 dark:bg-[#0a0a0d] border-b border-zinc-200/70 dark:border-white/[0.06] overflow-hidden" data-stage-id="${item.id}">
           <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
-            <button class="reset-btn w-8 h-8 rounded-full flex items-center justify-center bg-white/85 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-400 hover:text-indigo-500 transition active:scale-90" data-id="${item.id}" title="还原初始状态">
+            <button class="reset-btn w-8 h-8 rounded-full flex items-center justify-center bg-white/85 dark:bg-white/[0.06] border border-zinc-200/80 dark:border-white/[0.08] text-zinc-400 hover:text-indigo-500 transition active:scale-90" data-id="${item.id}" title="还原初始状态">
               <i class="ph ph-arrow-counter-clockwise text-sm"></i>
             </button>
-            <button class="fav-btn w-8 h-8 rounded-full flex items-center justify-center bg-white/85 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-400 hover:text-rose-500 transition active:scale-90 ${isFav ? '!text-rose-500' : ''}" data-id="${item.id}" title="${isFav ? '取消收藏' : '收藏'}">
+            <button class="fav-btn w-8 h-8 rounded-full flex items-center justify-center bg-white/85 dark:bg-white/[0.06] border border-zinc-200/80 dark:border-white/[0.08] text-zinc-400 hover:text-rose-500 transition active:scale-90 ${isFav ? '!text-rose-500' : ''}" data-id="${item.id}" title="${isFav ? '取消收藏' : '收藏'}">
               <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             </button>
           </div>
@@ -118,15 +118,15 @@ function renderGrid() {
         </div>
         <div class="p-4 flex flex-col gap-3 flex-1 justify-between">
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate mb-1">${item.title}</h3>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-zinc-500">
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-white truncate mb-1">${item.title}</h3>
+            <div class="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-500">
               <span class="truncate">${item.subtitle}</span>
               <span class="shrink-0 ml-2">${item.category}</span>
             </div>
           </div>
-          <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.05]">
-            <button class="copy-prompt-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-slate-700 dark:text-zinc-200 transition active:scale-95" data-id="${item.id}">复制 Prompt</button>
-            <button class="view-code-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-white/[0.1] hover:bg-slate-50 dark:hover:bg-white/[0.06] text-slate-600 dark:text-zinc-300 transition active:scale-95" data-id="${item.id}">查看代码</button>
+          <div class="flex items-center gap-2 pt-2 border-t border-zinc-100 dark:border-white/[0.05]">
+            <button class="copy-prompt-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-zinc-700 dark:text-zinc-200 transition active:scale-95" data-id="${item.id}">复制 Prompt</button>
+            <button class="view-code-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-white/[0.1] hover:bg-zinc-50 dark:hover:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 transition active:scale-95" data-id="${item.id}">查看代码</button>
           </div>
         </div>
       </article>
@@ -230,11 +230,11 @@ function buildSnippet(item) {
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     `<title>${item.title}</title>`,
     '<script src="https://cdn.tailwindcss.com"><\/script>',
-    '<script>tailwind.config = { darkMode: "class", theme: { extend: { colors: { obsidian: "#040405", surface: "#0f0f12" } } } };<\/script>',
+    '<script>tailwind.config = { darkMode: "class", theme: { extend: { colors: { obsidian: "#040405", surface: "#141418" } } } };<\/script>',
     '<script src="https://unpkg.com/@phosphor-icons/web"><\/script>',
     css ? `<style>\n${css}\n</style>` : '',
     '</head>',
-    '<body class="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-obsidian p-6">',
+    '<body class="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-obsidian p-6">',
     item.preview,
     jsParts.length ? `<script>\n${jsParts.join('\n\n')}\n<\/script>` : '',
     '</body>',

@@ -2,11 +2,11 @@
 SM_COMPONENTS.push(
   {
     id: "elastic-toggle", title: "弹性滑动开关", subtitle: "Elastic Toggle Switch", category: "开关与选择",
-    preview: `<div class="flex flex-col items-center gap-2"><button class="elastic-switch" data-demo="elastic-switch"><span class="elastic-knob block"></span></button><span class="elastic-status text-[11px] text-slate-500 dark:text-zinc-400">按住体验拉伸形变</span></div>`
+    preview: `<div class="flex flex-col items-center gap-2"><button class="elastic-switch" data-demo="elastic-switch"><span class="elastic-knob block"></span></button><span class="elastic-status text-[11px] text-zinc-500 dark:text-zinc-400">按住体验拉伸形变</span></div>`
   },
   {
     id: "day-night-switch", title: "日夜天空开关", subtitle: "Day / Night Sky Switch", category: "开关与选择",
-    preview: `<div class="flex flex-col items-center gap-2"><button class="sky-toggle-btn is-night" data-demo="sky-toggle"><div class="sky-stars"><span class="sky-star" style="top:10px;left:16px;width:3px;height:3px;"></span><span class="sky-star" style="top:24px;left:26px;width:2px;height:2px;animation-delay:0.5s"></span></div><div class="sky-clouds"></div><div class="sky-thumb"><span class="moon-crater" style="top:8px;left:10px;width:9px;height:9px"></span><span class="moon-crater" style="top:21px;left:20px;width:7px;height:7px"></span></div></button><span class="sky-state-label text-[11px] text-slate-500 dark:text-zinc-400">夜间星空模式</span></div>`
+    preview: `<div class="flex flex-col items-center gap-2"><button class="sky-toggle-btn is-night" data-demo="sky-toggle"><div class="sky-stars"><span class="sky-star" style="top:10px;left:16px;width:3px;height:3px;"></span><span class="sky-star" style="top:24px;left:26px;width:2px;height:2px;animation-delay:0.5s"></span></div><div class="sky-clouds"></div><div class="sky-thumb"><span class="moon-crater" style="top:8px;left:10px;width:9px;height:9px"></span><span class="moon-crater" style="top:21px;left:20px;width:7px;height:7px"></span></div></button><span class="sky-state-label text-[11px] text-zinc-500 dark:text-zinc-400">夜间星空模式</span></div>`
   },
   {
     id: "lock-switch", title: "锁环安全开关", subtitle: "Lock Security Switch", category: "开关与选择",
@@ -14,23 +14,23 @@ SM_COMPONENTS.push(
   },
   {
     id: "pull-lamp", title: "拉绳灯开关", subtitle: "Pull Cord Lamp", category: "开关与选择",
-    preview: `<div data-demo="pull-lamp" class="flex flex-col items-center gap-1 cursor-pointer select-none"><div class="lamp-bulb w-10 h-10 rounded-full bg-amber-300/20 border border-amber-400/40 text-amber-500 flex items-center justify-center text-lg transition-all duration-300"><i class="ph ph-lightbulb"></i></div><div class="lamp-cord w-0.5 h-6 bg-slate-400 dark:bg-zinc-600 transition-all duration-200"></div><span class="lamp-text text-[10px] text-slate-500 dark:text-zinc-400">点击拉动开关</span></div>`
+    preview: `<div data-demo="pull-lamp" class="flex flex-col items-center gap-1 cursor-pointer select-none"><div class="lamp-bulb w-10 h-10 rounded-full bg-amber-300/20 border border-amber-400/40 text-amber-500 flex items-center justify-center text-lg transition-all duration-300"><i class="ph ph-lightbulb"></i></div><div class="lamp-cord w-0.5 h-6 bg-zinc-400 dark:bg-zinc-600 transition-all duration-200"></div><span class="lamp-text text-[10px] text-zinc-500 dark:text-zinc-400">点击拉动开关</span></div>`
   },
   {
     id: "follow-toggle", title: "关注状态切换", subtitle: "Follow Toggle", category: "开关与选择",
-    preview: `<button data-demo="follow-btn" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 active:scale-95 transition"><i class="ph ph-plus"></i> 关注作者</button>`
+    preview: `<button data-demo="follow-btn" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 active:scale-95 transition"><i class="ph ph-plus"></i> 关注作者</button>`
   },
   {
     id: "bookmark-ribbon", title: "书签丝带下拉", subtitle: "Bookmark Ribbon", category: "开关与选择",
-    preview: `<button class="bookmark-ribbon-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.12] text-slate-700 dark:text-zinc-200 active:scale-95 shadow-sm" data-demo="bookmark-btn" data-saved="false"><svg class="bookmark-svg w-4 h-4 text-slate-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg><span class="bookmark-label text-xs font-medium">收藏灵感</span></button>`
+    preview: `<button class="bookmark-ribbon-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.12] text-zinc-700 dark:text-zinc-200 active:scale-95 shadow-sm" data-demo="bookmark-btn" data-saved="false"><svg class="bookmark-svg w-4 h-4 text-zinc-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg><span class="bookmark-label text-xs font-medium">收藏灵感</span></button>`
   },
   {
     id: "heart-like-burst", title: "点赞爱心迸发", subtitle: "Heart Like Burst", category: "开关与选择",
-    preview: `<button class="like-burst-btn relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.12] text-slate-700 dark:text-zinc-200 active:scale-95 shadow-sm" data-demo="like-six" data-liked="false"><svg class="heart-svg w-4 h-4 text-slate-400 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="text-xs font-medium">点赞收藏</span></button>`
+    preview: `<button class="like-burst-btn relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.12] text-zinc-700 dark:text-zinc-200 active:scale-95 shadow-sm" data-demo="like-six" data-liked="false"><svg class="heart-svg w-4 h-4 text-zinc-400 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="text-xs font-medium">点赞收藏</span></button>`
   },
   {
     id: "star-rating", title: "星级评分交互", subtitle: "Star Rating", category: "开关与选择",
-    preview: `<div class="flex flex-col items-center gap-1.5" data-demo="star-rating" data-score="4"><div class="flex items-center gap-1">${[1,2,3,4,5].map(n => `<button class="star-rate-btn text-xl ${n <= 4 ? 'text-amber-400' : 'text-slate-300 dark:text-zinc-700'}" data-val="${n}"><i class="ph-fill ph-star"></i></button>`).join('')}</div><span class="star-caption text-xs text-slate-500 dark:text-zinc-400">推荐</span></div>`
+    preview: `<div class="flex flex-col items-center gap-1.5" data-demo="star-rating" data-score="4"><div class="flex items-center gap-1">${[1,2,3,4,5].map(n => `<button class="star-rate-btn text-xl ${n <= 4 ? 'text-amber-400' : 'text-zinc-300 dark:text-zinc-700'}" data-val="${n}"><i class="ph-fill ph-star"></i></button>`).join('')}</div><span class="star-caption text-xs text-zinc-500 dark:text-zinc-400">推荐</span></div>`
   },
   {
     id: "mood-slider", title: "心情表情滑块", subtitle: "Mood Slider", category: "开关与选择",
@@ -38,7 +38,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "interest-chips", title: "兴趣标签多选", subtitle: "Multi-Select Chips", category: "开关与选择",
-    preview: `<div data-demo="chips" class="flex flex-wrap justify-center gap-1.5 max-w-[220px]">${['动效','插画','排版','3D','交互','字体'].map((t,i) => `<button class="chip-btn px-3 py-1 rounded-full text-xs border transition ${i<2 ? 'bg-indigo-500 text-white border-indigo-500' : 'bg-white dark:bg-white/[0.06] text-slate-600 dark:text-zinc-300 border-slate-200 dark:border-white/[0.1]'}">${t}</button>`).join('')}</div>`
+    preview: `<div data-demo="chips" class="flex flex-wrap justify-center gap-1.5 max-w-[220px]">${['动效','插画','排版','3D','交互','字体'].map((t,i) => `<button class="chip-btn px-3 py-1 rounded-full text-xs border transition ${i<2 ? 'bg-indigo-500 text-white border-indigo-500' : 'bg-white dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.1]'}">${t}</button>`).join('')}</div>`
   },
   {
     id: "color-picker", title: "颜色圆点选择", subtitle: "Color Swatch Picker", category: "开关与选择",
@@ -46,6 +46,6 @@ SM_COMPONENTS.push(
   },
   {
     id: "size-selector", title: "尺寸版本切换", subtitle: "Size / Tier Selector", category: "开关与选择",
-    preview: `<div data-demo="size-sel" class="inline-flex gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-white/[0.06]">${['S','M','L','XL'].map((s,i) => `<button class="size-btn w-9 h-8 rounded-lg text-xs font-medium transition ${i===1 ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-zinc-400'}">${s}</button>`).join('')}</div>`
+    preview: `<div data-demo="size-sel" class="inline-flex gap-1.5 p-1 rounded-xl bg-zinc-200/70 dark:bg-white/[0.06]">${['S','M','L','XL'].map((s,i) => `<button class="size-btn w-9 h-8 rounded-lg text-xs font-medium transition ${i===1 ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 dark:text-zinc-400'}">${s}</button>`).join('')}</div>`
   },
 );
