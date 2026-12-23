@@ -1,4 +1,4 @@
-// 开关与选择（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 开关与选择（11）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "elastic-toggle", title: "弹性滑动开关", subtitle: "Elastic Toggle Switch", category: "开关与选择",
@@ -11,10 +11,6 @@ SM_COMPONENTS.push(
   {
     id: "lock-switch", title: "锁环安全开关", subtitle: "Lock Security Switch", category: "开关与选择",
     preview: `<button data-demo="lock-switch" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium active:scale-95 transition"><span class="lock-icon inline-flex text-sm"><i class="ph ph-lock-key"></i></span><span class="lock-label">已安全锁定</span></button>`
-  },
-  {
-    id: "pull-lamp", title: "拉绳灯开关", subtitle: "Pull Cord Lamp", category: "开关与选择",
-    preview: `<div data-demo="pull-lamp" class="flex flex-col items-center gap-1 cursor-pointer select-none"><div class="lamp-bulb w-10 h-10 rounded-full bg-amber-300/20 border border-amber-400/40 text-amber-500 flex items-center justify-center text-lg transition-all duration-300"><i class="ph ph-lightbulb"></i></div><div class="lamp-cord w-0.5 h-6 bg-zinc-400 dark:bg-zinc-600 transition-all duration-200"></div><span class="lamp-text text-[10px] text-zinc-500 dark:text-zinc-400">点击拉动开关</span></div>`
   },
   {
     id: "follow-toggle", title: "关注状态切换", subtitle: "Follow Toggle", category: "开关与选择",

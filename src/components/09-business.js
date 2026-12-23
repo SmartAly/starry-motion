@@ -34,7 +34,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "qr-share", title: "二维码分享卡片", subtitle: "QR Share Card", category: "商业与工具",
-    preview: `<div class="w-16 h-16 p-1.5 rounded-xl bg-white border border-zinc-200 grid grid-cols-4 gap-0.5">${[1,1,0,1,1,0,1,0,0,1,1,1,1,0,1,1].map(b => `<span class="${b ? 'bg-zinc-900' : 'bg-transparent'} rounded-[1px]"></span>`).join('')}</div>`
+    preview: `<div data-demo="qr-share" class="qr-share-card flex flex-col items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-[#141418] border border-zinc-200 dark:border-white/[0.12] shadow-sm cursor-pointer select-none"><div class="qr-share-code relative w-16 h-16 p-1.5 rounded-xl bg-white border border-zinc-200 overflow-hidden"><div class="grid grid-cols-4 gap-0.5 w-full h-full">${[1,1,0,1,1,0,1,0,0,1,1,1,1,0,1,1].map(b => `<span class="${b ? 'bg-zinc-900' : 'bg-transparent'} rounded-[1px]"></span>`).join('')}</div><span class="qr-share-scan"></span></div><span class="qr-share-label text-xs font-medium text-zinc-700 dark:text-zinc-200">点击分享</span><div class="qr-share-actions"><button class="qr-share-copy px-3 py-1 rounded-full text-[11px] bg-zinc-900 dark:bg-white text-white dark:text-zinc-900">复制链接</button><span class="qr-share-done text-[11px] text-emerald-500"></span></div></div>`
   },
   {
     id: "theme-palette", title: "主题色盘切换", subtitle: "Accent Palette Switch", category: "商业与工具",

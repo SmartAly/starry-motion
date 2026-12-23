@@ -1,9 +1,5 @@
-// 按钮（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 按钮（11）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
-  {
-    id: "liquid-glass", title: "液态玻璃按钮", subtitle: "Liquid Glass Button", category: "按钮",
-    preview: `<button data-demo="liquid" class="liquid-glass-btn inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs font-semibold text-indigo-700 dark:text-white border border-indigo-400/30 dark:border-white/25 hover:scale-105 active:scale-95 transition"><i class="ph ph-sparkle text-sm"></i> 液态玻璃按钮</button>`
-  },
   {
     id: "magnetic-btn", title: "磁吸箭头按钮", subtitle: "Magnetic Arrow Button", category: "按钮",
     preview: `<button data-demo="magnetic" class="magnetic-btn px-6 py-2.5 rounded-full text-xs font-medium bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/25 cursor-pointer flex items-center gap-1.5"><span>开始探索</span><i class="ph ph-arrow-right text-sm"></i></button>`

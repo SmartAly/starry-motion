@@ -498,12 +498,6 @@ html.dark .shimmer-box::after {
   transition: transform 0.35s var(--smooth);
 }
 .eq-bar.paused { animation: none; transform: scaleY(0.35); }
-.liquid-glass-btn {
-  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 8px 24px rgba(99,102,241,0.25);
-}
 .ripple-dot {
   position: absolute;
   border-radius: 9999px;
@@ -672,8 +666,6 @@ html.dark .shimmer-box::after {
 /* 堆叠卡：只动 transform/opacity，时长对齐 Lucian 卡片 .5s spring */
 .stack-item { transition: transform 0.5s var(--spring), opacity 0.4s var(--smooth); }
 
-/* 动态柱状图：scaleY 代替 height（不重排） */
-.dbar { transform-origin: bottom; transition: transform 0.55s var(--spring); }
 
 /* 自动增高输入框高度过渡 */
 .auto-ta { transition: height 0.25s var(--smooth); }
@@ -683,6 +675,25 @@ html.dark .shimmer-box::after {
 
 /* 滑动解锁填充：scaleX 代替 width */
 .unlock-fill { transform-origin: left center; transform: scaleX(0); }
+
+/* 支付完成勾环：圆环描绘 → 对勾描绘 → 成功弹跳 */
+.pay-ok-ring { transition: stroke-dashoffset 0.7s var(--smooth); }
+.pay-ok-check { transition: stroke-dashoffset 0.4s var(--smooth) 0.1s; }
+.pay-ok-btn.is-paying .pay-ok-ring { stroke-dashoffset: 0; }
+.pay-ok-btn.is-done .pay-ok-ring { stroke-dashoffset: 0; }
+.pay-ok-btn.is-done .pay-ok-check { stroke-dashoffset: 0; }
+.pay-ok-btn.is-done .pay-ok-svg { animation: payOkPop 0.55s var(--spring); }
+.pay-ok-btn.is-resetting .pay-ok-ring, .pay-ok-btn.is-resetting .pay-ok-check { transition: none; }
+@keyframes payOkPop { 0% { transform: scale(0.82); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* 二维码分享卡片：扫码线 + 分享操作展开 */
+.qr-share-scan { position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; border-radius: 9999px; background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.8); opacity: 0; pointer-events: none; }
+.qr-share-card.is-open .qr-share-scan { opacity: 1; animation: qrScan 1.1s var(--smooth) 2 alternate; }
+@keyframes qrScan { from { transform: translateY(0); } to { transform: translateY(48px); } }
+.qr-share-actions { display: flex; align-items: center; gap: 8px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-4px); transition: max-height 0.45s var(--spring), opacity 0.3s var(--smooth), transform 0.45s var(--spring); }
+.qr-share-card.is-open .qr-share-actions { max-height: 32px; opacity: 1; transform: translateY(0); }
+.qr-share-card { transition: transform 0.45s var(--spring); }
+.qr-share-card.is-open { transform: scale(1.04); }
 
 /* Reduced motion：与 Lucian tokens.css 同款，终态直接呈现 */
 @media (prefers-reduced-motion: reduce) {

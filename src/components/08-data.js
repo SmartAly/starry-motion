@@ -1,9 +1,5 @@
-// 数据与图表（10）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 数据与图表（9）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
-  {
-    id: "dynamic-bars", title: "动态柱状图", subtitle: "Animated Bar Chart", category: "数据与图表",
-    preview: `<div data-demo="dyn-bars" class="flex items-end gap-2 h-20 cursor-pointer">${[45,80,60,95,70].map(h => `<div class="dbar w-5 h-full rounded-t-md bg-gradient-to-t from-indigo-600 to-sky-400" style="transform:scaleY(${h / 100})"></div>`).join('')}</div>`
-  },
   {
     id: "activity-rings", title: "环形进度活动环", subtitle: "Activity Rings", category: "数据与图表",
     preview: `<svg data-demo="activity-rings" class="cursor-pointer" width="68" height="68" viewBox="0 0 64 64" title="点击重播"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" class="text-zinc-200 dark:text-white/10" stroke-width="5"/><circle class="activity-ring-progress ring-outer" cx="32" cy="32" r="24" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151" data-target="36" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" class="text-zinc-200 dark:text-white/10" stroke-width="5"/><circle class="activity-ring-progress ring-inner" cx="32" cy="32" r="16" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" data-target="22" transform="rotate(-90 32 32)"/></svg>`

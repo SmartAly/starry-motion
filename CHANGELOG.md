@@ -4,6 +4,13 @@ All notable changes to Starry Motion will be documented in this file.
 
 ## [Unreleased]
 
+### Removed
+- 液态玻璃按钮、拉绳灯开关、优惠券应用、荧光笔划过、动态柱状图（组件总数 100 → 95）
+
+### Fixed
+- 支付完成勾环：补真实动画（点击圆环描绘 → 对勾描绘 → 成功态）
+- 二维码分享卡片：补真实交互（点击展开分享操作 + 扫码线动画 + 复制反馈）
+
 ### Added
 - `scripts/check.mjs`：零依赖校验脚本（组件 ID 唯一性、分类计数、`data-demo` 代码块抽取及 `index.html` 结构检查）
 - `.github/workflows/verify-build.yml`：push/PR 到 `main` 时自动执行 `node build.mjs`、校验 `index.html` 与 `src/` 一致性并运行 `node scripts/check.mjs`

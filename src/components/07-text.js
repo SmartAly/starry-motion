@@ -1,4 +1,4 @@
-// 文字与光标（10）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 文字与光标（9）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "typewriter", title: "打字机轮播", subtitle: "Typewriter Loop", category: "文字与光标",
@@ -7,10 +7,6 @@ SM_COMPONENTS.push(
   {
     id: "scramble-text", title: "乱码解码标题", subtitle: "Scramble Decode Text", category: "文字与光标",
     preview: `<button data-demo="scramble" class="font-mono text-sm font-semibold tracking-wider text-zinc-900 dark:text-white">STARRY MOTION</button>`
-  },
-  {
-    id: "marker-highlight", title: "荧光笔划过", subtitle: "Marker Highlight", category: "文字与光标",
-    preview: `<p class="text-xs font-medium text-zinc-800 dark:text-zinc-100">这是一段<span class="px-1 rounded bg-amber-300/60 dark:bg-amber-400/30">重点高亮文字</span>示例</p>`
   },
   {
     id: "spoiler-mask", title: "剧透遮罩点击", subtitle: "Spoiler Blur Reveal", category: "文字与光标",

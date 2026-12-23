@@ -19,13 +19,11 @@ const warnings = [];
 // 纯 CSS / 暂未在 src/demos.js 绑定 JS 的 data-demo 白名单
 // 若后续为其中某项补充了交互 JS，请同步从此集合中移除，以便纳入强制抽取校验。
 const PURE_CSS_DEMO_ALLOWLIST = new Set([
-  'liquid',       // liquid-glass（液态玻璃按钮）
   'roller-btn',   // text-roller-btn（文字滚轮按钮）
   'split-main',   // split-action（拆分执行按钮）
   'split-sub',    // split-action（拆分执行按钮）
   'shimmer-cta',  // shimmer-cta（流光边框 CTA）
   'cmd-btn',      // command-trigger（命令面板触发）
-  'pay-ok',       // pay-success（支付完成勾环）
   'palette',      // theme-palette（主题色盘切换）
 ]);
 

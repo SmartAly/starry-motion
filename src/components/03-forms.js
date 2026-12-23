@@ -1,4 +1,4 @@
-// 表单与输入（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 表单与输入（11）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "float-label", title: "浮动标签输入", subtitle: "Floating Label Input", category: "表单与输入",
@@ -35,10 +35,6 @@ SM_COMPONENTS.push(
   {
     id: "phone-code", title: "电话区号输入", subtitle: "Phone Code Input", category: "表单与输入",
     preview: `<div class="inline-flex w-52 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/[0.12] bg-white dark:bg-[#141418]"><select class="bg-zinc-100 dark:bg-white/[0.06] px-2 text-xs text-zinc-700 dark:text-zinc-200 focus:outline-none"><option>+86</option><option>+82</option><option>+1</option></select><input placeholder="输入手机号" class="flex-1 px-2.5 py-2 text-xs bg-transparent text-zinc-900 dark:text-white focus:outline-none" /></div>`
-  },
-  {
-    id: "coupon-apply", title: "优惠券应用", subtitle: "Coupon Apply", category: "表单与输入",
-    preview: `<div data-demo="coupon-apply" class="flex w-52 gap-1.5"><input value="STARRY20" class="flex-1 px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-[#141418] border border-zinc-200 dark:border-white/[0.12] text-zinc-900 dark:text-white uppercase focus:outline-none" /><button class="cp-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-400 transition">应用</button></div>`
   },
   {
     id: "signature-pad", title: "签名手写板", subtitle: "Signature Pad", category: "表单与输入",

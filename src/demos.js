@@ -321,23 +321,6 @@ function bindDemos() {
     });
   });
 
-  // 拉绳灯
-  document.querySelectorAll('[data-demo="pull-lamp"]').forEach(wrap => {
-    if (wrap.dataset.bound === '1') return;
-    wrap.dataset.bound = '1';
-    let on = false;
-    const bulb = wrap.querySelector('.lamp-bulb');
-    const cord = wrap.querySelector('.lamp-cord');
-    wrap.addEventListener('click', () => {
-      on = !on;
-      cord.style.height = '32px';
-      setTimeout(() => { cord.style.height = '24px'; }, 150);
-      bulb.className = on
-        ? 'lamp-bulb w-10 h-10 rounded-full bg-amber-300 text-amber-900 shadow-[0_0_24px_rgba(251,191,36,0.9)] flex items-center justify-center text-lg transition-all duration-300'
-        : 'lamp-bulb w-10 h-10 rounded-full bg-amber-300/20 border border-amber-400/40 text-amber-500 flex items-center justify-center text-lg transition-all duration-300';
-    });
-  });
-
   // 关注切换
   document.querySelectorAll('[data-demo="follow-btn"]').forEach(btn => {
     if (btn.dataset.bound === '1') return;
@@ -558,13 +541,6 @@ function bindDemos() {
     dz.addEventListener('click', () => {
       dz.querySelector('.dz-text').innerHTML = '<i class="ph ph-check"></i> 已选择 design.fig';
     });
-  });
-
-  // 优惠券
-  document.querySelectorAll('[data-demo="coupon-apply"]').forEach(w => {
-    if (w.dataset.bound === '1') return;
-    w.dataset.bound = '1';
-    w.querySelector('.cp-btn').addEventListener('click', e => { e.target.textContent = '已抵扣'; });
   });
 
   // 签名板
@@ -1074,17 +1050,6 @@ function bindDemos() {
     });
   });
 
-  // 动态柱状图
-  document.querySelectorAll('[data-demo="dyn-bars"]').forEach(w => {
-    if (w.dataset.bound === '1') return;
-    w.dataset.bound = '1';
-    w.addEventListener('click', () => {
-      w.querySelectorAll('.dbar').forEach(bar => {
-        bar.style.transform = `scaleY(${((25 + Math.floor(Math.random() * 75)) / 100).toFixed(2)})`;
-      });
-    });
-  });
-
   // 活动环动态填充与点击重播
   document.querySelectorAll('[data-demo="activity-rings"]').forEach(svg => {
     if (svg.dataset.bound === '1') return;
@@ -1273,6 +1238,50 @@ function bindDemos() {
     const btn = wrap.querySelector('.voice-btn');
     btn.addEventListener('click', () => {
       wrap.classList.toggle('is-recording');
+    });
+  });
+
+  // 支付完成勾环（点击：圆环描绘 → 对勾描绘 → 成功态，再点重置）
+  document.querySelectorAll('[data-demo="pay-ok"]').forEach(btn => {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    const label = btn.querySelector('.pay-ok-label');
+    let busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return;
+      if (btn.classList.contains('is-done')) {
+        btn.classList.add('is-resetting');
+        btn.classList.remove('is-done', 'is-paying');
+        label.textContent = '点击支付 ¥99';
+        void btn.offsetWidth;
+        btn.classList.remove('is-resetting');
+        return;
+      }
+      busy = true;
+      label.textContent = '支付中…';
+      btn.classList.add('is-paying');
+      setTimeout(() => {
+        btn.classList.add('is-done');
+        label.textContent = '支付成功';
+        busy = false;
+      }, 750);
+    });
+  });
+
+  // 二维码分享卡片（点击展开分享操作 + 扫码线，复制链接给反馈）
+  document.querySelectorAll('[data-demo="qr-share"]').forEach(card => {
+    if (card.dataset.bound === '1') return;
+    card.dataset.bound = '1';
+    const label = card.querySelector('.qr-share-label');
+    const done = card.querySelector('.qr-share-done');
+    card.addEventListener('click', e => {
+      if (e.target.closest('.qr-share-copy')) {
+        done.textContent = '链接已复制';
+        return;
+      }
+      const open = card.classList.toggle('is-open');
+      label.textContent = open ? '扫码分享' : '点击分享';
+      if (!open) done.textContent = '';
     });
   });
 }
