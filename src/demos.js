@@ -745,6 +745,20 @@ function bindDemos() {
       busy = true;
       const cards = [...stack.querySelectorAll('.stack-item')];
       const top = cards[cards.length - 1];
+      const rest = cards.slice(0, -1);
+      // 顶卡飞出的同时，其余卡立即前移补位，避免等飞完才跳
+      const styles = [
+        { transform: 'translateY(12px) scale(0.9)', zIndex: '1', opacity: '0.75' },
+        { transform: 'translateY(6px) scale(0.95)', zIndex: '2', opacity: '0.9' },
+        { transform: 'translateY(0) scale(1)', zIndex: '3', opacity: '1' }
+      ];
+      rest.forEach((c, i) => {
+        const s = styles[i + 1];
+        c.style.transform = s.transform;
+        c.style.zIndex = s.zIndex;
+        c.style.opacity = s.opacity;
+      });
+      top.style.zIndex = '4';
       top.style.transform = 'translateX(68px) rotate(10deg) scale(0.96)';
       top.style.opacity = '0';
       setTimeout(() => {
@@ -754,7 +768,7 @@ function bindDemos() {
         void top.offsetWidth;
         top.style.transition = '';
         busy = false;
-      }, 480);
+      }, 500);
     });
   });
 
