@@ -585,7 +585,7 @@ html.dark .shimmer-box::after {
 .island-shell {
   max-width: 152px;
   padding: 0 14px;
-  transition: max-width 0.6s var(--smooth), padding 0.5s var(--smooth), background-color 0.35s var(--smooth);
+  transition: max-width 0.65s var(--spring), padding 0.55s var(--spring), background-color 0.35s var(--smooth);
 }
 .island-shell.is-expanded {
   max-width: 240px;
@@ -596,11 +596,12 @@ html.dark .shimmer-box::after {
   opacity: 0;
   overflow: hidden;
   white-space: nowrap;
-  transition: max-width 0.55s var(--smooth), opacity 0.35s var(--smooth);
+  transition: max-width 0.6s var(--spring), opacity 0.22s var(--smooth);
 }
 .island-shell.is-expanded .island-extra {
   max-width: 140px;
   opacity: 1;
+  transition: max-width 0.6s var(--spring), opacity 0.35s var(--smooth) 0.14s;
 }
 
 .focus-pill {
