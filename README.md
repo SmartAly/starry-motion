@@ -1,10 +1,10 @@
 # Starry Motion
 
-[![Starry Motion — 94 个组件 · 9 大分类](docs/preview.svg)](docs/preview.svg)
+[![Starry Motion — 95 个组件 · 9 大分类](docs/preview.svg)](docs/preview.svg)
 
 **Live demo:** [https://smartaly.github.io/starry-motion/](https://smartaly.github.io/starry-motion/)
 
-中文 UI/UX 微动效组件库：94 个组件、9 大分类（按钮 11 / 开关与选择 11 / 表单与输入 11 / 导航与标签 10 / 卡片与内容 12 / 反馈与加载 12 / 文字与光标 9 / 数据与图表 9 / 商业与工具 9），含搜索（桌面+移动端）、分类筛选、收藏、暗黑/浅色切换、复制 Prompt（含完整可运行组件代码与 AI 移植指令）、查看代码（真实可运行源码片段）。
+中文 UI/UX 微动效组件库：95 个组件、9 大分类（按钮 11 / 开关与选择 11 / 表单与输入 11 / 导航与标签 10 / 卡片与内容 12 / 反馈与加载 13 / 文字与光标 9 / 数据与图表 9 / 商业与工具 9），含搜索（桌面+移动端）、分类筛选、收藏、暗黑/浅色切换、复制 Prompt（含完整可运行组件代码与 AI 移植指令）、查看代码（真实可运行源码片段）。
 
 `index.html` 是构建产物：单文件、零 CDN、离线可用（Tailwind 已预编译、Phosphor 图标已子集内嵌、字体走系统栈）。**不要直接编辑 `index.html`**，改 `src/` 后重新构建。
 

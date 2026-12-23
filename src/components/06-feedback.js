@@ -1,4 +1,4 @@
-// 反馈与加载（12）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
+// 反馈与加载（13）— 新增组件：在数组里加一项 { id, title, subtitle, category, preview }，交互写到 src/demos.js 并给根元素加 data-demo，跑 node build.mjs。
 SM_COMPONENTS.push(
   {
     id: "dynamic-island", title: "灵动岛展开", subtitle: "Dynamic Island", category: "反馈与加载",
@@ -47,5 +47,9 @@ SM_COMPONENTS.push(
   {
     id: "confetti-burst", title: "庆祝彩带迸发", subtitle: "Confetti Burst", category: "反馈与加载",
     preview: `<button data-demo="confetti" class="relative inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-medium bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow-md active:scale-95 transition"><i class="ph ph-confetti text-sm"></i> 庆祝一下</button>`
+  },
+  {
+    id: "delete-dialog", title: "删除确认弹窗", subtitle: "Delete Confirm Dialog", category: "反馈与加载",
+    preview: `<!-- Lucian UX/UI Prompt #436 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#436 --><div class="u436" data-demo="delete-dialog"><div class="u436-d" role="alertdialog" tabindex="-1"><div class="u436-ic" aria-hidden="true"></div><h3>Delete this project?</h3><p>All files in ‘Spring Campaign Landing’ will be deleted. This can’t be undone.</p><div class="u436-bs"><button type="button" class="u436-no">Cancel</button><button type="button" class="u436-ok">Delete</button></div></div><p class="u436-live" role="status"></p></div>`
   },
 );

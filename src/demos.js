@@ -1317,4 +1317,74 @@ function bindDemos() {
       }, 1750));
     });
   });
+
+  // 删除确认弹窗（Lucian UX/UI Prompt #436 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#436）
+  document.querySelectorAll('[data-demo="delete-dialog"]').forEach(root => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    const d = root.querySelector('.u436-d');
+    const ic = root.querySelector('.u436-ic');
+    const no = root.querySelector('.u436-no');
+    const ok = root.querySelector('.u436-ok');
+    const live = root.querySelector('.u436-live');
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const uid = 'u436' + Math.random().toString(36).slice(2, 7);
+    d.querySelector('h3').id = uid + 't';
+    d.querySelector('p').id = uid + 'p';
+    d.setAttribute('aria-labelledby', uid + 't');
+    d.setAttribute('aria-describedby', uid + 'p');
+    // Trash can: lid (hinged left, opens), body, and the document dropping in;
+    // the document is clipped below the rim so it disappears into the bin.
+    ic.innerHTML = '<svg viewBox="0 0 32 32"><defs><clipPath id="' + uid + 'c"><rect x="-10" y="-30" width="52" height="40.5"/></clipPath></defs>' +
+      '<g clip-path="url(#' + uid + 'c)"><g class="doc"><path d="M12.5 -1.5h5l3 3v8h-8z"/><path d="M14.5 3.5h3.5M14.5 6h3.5" stroke-width="1.2"/></g></g>' +
+      '<g class="lid"><path d="M5.5 9.5h21"/><path d="M12.5 9V7a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 19.5 7v2"/></g>' +
+      '<g class="bd"><path d="M8 10.5l1.3 14.6a2.4 2.4 0 0 0 2.4 2.2h8.6a2.4 2.4 0 0 0 2.4-2.2L24 10.5"/><path d="M13.5 15v7.5M18.5 15v7.5"/></g></svg>';
+    let busy = false, kb = false;
+    const timers = [];
+    const later = (fn, ms) => { timers.push(setTimeout(() => { if (root.isConnected) fn(); }, ms)); };
+    const lock = v => { [ok, no].forEach(b => { if (v) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }); };
+    // Close, then spring back shortly after so the demo can be replayed.
+    const closeThenReturn = () => {
+      root.classList.add('is-gone');
+      later(() => {
+        root.classList.remove('is-gone', 'is-del');
+        root.classList.add('is-pre');
+        void d.offsetWidth;
+        root.classList.remove('is-pre');
+        busy = false;
+        lock(false);
+        if (kb) no.focus({ preventScroll: true });
+      }, rm ? 300 : 900);
+    };
+    const cancel = fromKey => {
+      if (busy) return;
+      busy = true;
+      kb = !!fromKey || d.contains(document.activeElement);
+      lock(true);
+      closeThenReturn();
+    };
+    no.addEventListener('click', e => { cancel(e.detail === 0); });
+    ok.addEventListener('click', e => {
+      if (busy) return;
+      busy = true;
+      kb = e.detail === 0 || d.contains(document.activeElement);
+      lock(true);
+      root.classList.add('is-del');
+      later(() => { live.textContent = 'Deleted.'; closeThenReturn(); }, rm ? 200 : 1350);
+    });
+    root.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !busy && !root.classList.contains('is-gone')) {
+        e.preventDefault();
+        e.stopPropagation();
+        cancel(true);
+        return;
+      }
+      // Keep Tab cycling inside the dialog.
+      if (e.key === 'Tab' && d.contains(document.activeElement)) {
+        const a = document.activeElement;
+        if (e.shiftKey && a === no) { e.preventDefault(); ok.focus({ preventScroll: true }); }
+        else if (!e.shiftKey && a === ok) { e.preventDefault(); no.focus({ preventScroll: true }); }
+      }
+    });
+  });
 }

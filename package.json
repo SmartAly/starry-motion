@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "中文 UI/UX 微动效组件库：100 个组件、9 大分类，单文件零 CDN 构建",
+  "description": "中文 UI/UX 微动效组件库：95 个组件、9 大分类，单文件零 CDN 构建",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",

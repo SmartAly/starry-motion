@@ -13,6 +13,7 @@ All notable changes to Starry Motion will be documented in this file.
 - 支付完成勾环：恢复原胶囊样式，点击图标弹跳反馈
 
 ### Added
+- 删除确认弹窗（Delete Confirm Dialog，英文文案；改编自 Lucian UX/UI Prompt #436，MIT License (c) 2026 Seokwoooo，归入反馈与加载，组件总数 94 → 95）
 - `scripts/check.mjs`：零依赖校验脚本（组件 ID 唯一性、分类计数、`data-demo` 代码块抽取及 `index.html` 结构检查）
 - `.github/workflows/verify-build.yml`：push/PR 到 `main` 时自动执行 `node build.mjs`、校验 `index.html` 与 `src/` 一致性并运行 `node scripts/check.mjs`
 - `.github/ISSUE_TEMPLATE/`：Bug 反馈与新组件/功能建议模板
