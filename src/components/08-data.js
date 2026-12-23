@@ -34,6 +34,6 @@ SM_COMPONENTS.push(
   },
   {
     id: "live-orders", title: "实时订单滚动", subtitle: "Live Order Ticker", category: "数据与图表",
-    preview: `<div class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#141418] border border-zinc-200 dark:border-white/[0.1] flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-zinc-700 dark:text-zinc-200">新订单 · 专业版年付</span></div>`
+ preview: `<div class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#141418] flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-zinc-700 dark:text-zinc-200">新订单 · 专业版年付</span></div>`
   },
 );

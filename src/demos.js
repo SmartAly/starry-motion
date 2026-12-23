@@ -426,9 +426,9 @@ function bindDemos() {
     b.addEventListener('click', () => {
       const isSelected = b.classList.contains('bg-indigo-500');
       if (isSelected) {
-        b.className = 'chip-btn px-3 py-1 rounded-full text-xs border transition bg-white dark:bg-white/[0.06] text-slate-600 dark:text-zinc-300 border-slate-200 dark:border-white/[0.1]';
+        b.className = 'chip-btn px-3 py-1 rounded-full text-xs transition bg-white dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 shadow-sm';
       } else {
-        b.className = 'chip-btn px-3 py-1 rounded-full text-xs border transition bg-indigo-500 text-white border-indigo-500';
+        b.className = 'chip-btn px-3 py-1 rounded-full text-xs transition bg-indigo-500 text-white shadow-sm';
       }
     });
   });
@@ -905,7 +905,7 @@ function bindDemos() {
     };
     btn.addEventListener('click', () => {
       const el = document.createElement('div');
-      el.className = 'stacked-toast absolute bottom-0 px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-zinc-800 border border-white/10 text-white text-[11px] shadow-lg flex items-center gap-1.5 whitespace-nowrap';
+      el.className = 'stacked-toast absolute bottom-0 px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-zinc-800 text-white text-[11px] shadow-lg flex items-center gap-1.5 whitespace-nowrap';
       el.style.transition = 'transform 0.45s cubic-bezier(0.34,1.45,0.64,1), opacity 0.3s cubic-bezier(0.2,0.8,0.2,1)';
       el.innerHTML = `<i class="ph-fill ph-check-circle text-emerald-400"></i><span>新通知 #${idx++}</span>`;
       el.style.transform = 'translateY(16px) scale(0.92)';
@@ -1225,7 +1225,6 @@ function bindDemos() {
       b.dataset.active = String(isOn);
       b.classList.toggle('is-active', isOn);
       b.classList.toggle('!bg-indigo-500', isOn);
-      b.classList.toggle('!border-indigo-500', isOn);
       b.classList.toggle('!text-white', isOn);
       if (label) label.textContent = isOn ? '专注模式中' : '专注模式';
     });
@@ -1241,47 +1240,19 @@ function bindDemos() {
     });
   });
 
-  // 支付完成勾环（点击：圆环描绘 → 对勾描绘 → 成功态，再点重置）
+  // 支付完成勾环（原样式胶囊按钮，点击图标弹跳描绘感反馈）
   document.querySelectorAll('[data-demo="pay-ok"]').forEach(btn => {
     if (btn.dataset.bound === '1') return;
     btn.dataset.bound = '1';
-    const label = btn.querySelector('.pay-ok-label');
-    let busy = false;
+    const icon = btn.querySelector('.pay-ok-icon');
     btn.addEventListener('click', () => {
-      if (busy) return;
-      if (btn.classList.contains('is-done')) {
-        btn.classList.add('is-resetting');
-        btn.classList.remove('is-done', 'is-paying');
-        label.textContent = '点击支付 ¥99';
-        void btn.offsetWidth;
-        btn.classList.remove('is-resetting');
-        return;
-      }
-      busy = true;
-      label.textContent = '支付中…';
-      btn.classList.add('is-paying');
-      setTimeout(() => {
-        btn.classList.add('is-done');
-        label.textContent = '支付成功';
-        busy = false;
-      }, 750);
-    });
-  });
-
-  // 二维码分享卡片（点击展开分享操作 + 扫码线，复制链接给反馈）
-  document.querySelectorAll('[data-demo="qr-share"]').forEach(card => {
-    if (card.dataset.bound === '1') return;
-    card.dataset.bound = '1';
-    const label = card.querySelector('.qr-share-label');
-    const done = card.querySelector('.qr-share-done');
-    card.addEventListener('click', e => {
-      if (e.target.closest('.qr-share-copy')) {
-        done.textContent = '链接已复制';
-        return;
-      }
-      const open = card.classList.toggle('is-open');
-      label.textContent = open ? '扫码分享' : '点击分享';
-      if (!open) done.textContent = '';
+      icon.classList.remove('is-pop');
+      void icon.offsetWidth;
+      icon.classList.add('is-pop');
+      btn.animate(
+        [{ transform: 'scale(0.96)' }, { transform: 'scale(1.04)', offset: 0.55 }, { transform: 'scale(1)' }],
+        { duration: 520, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' }
+      );
     });
   });
 }

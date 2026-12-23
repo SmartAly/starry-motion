@@ -6,7 +6,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "hold-delete", title: "长按确认删除", subtitle: "Hold to Delete", category: "按钮",
-    preview: `<button data-demo="hold-del" class="relative overflow-hidden px-5 py-2.5 rounded-full text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30 select-none"><span class="hold-fill absolute inset-0 bg-rose-500 origin-left scale-x-0"></span><span class="relative z-10 hold-label inline-flex items-center gap-1.5"><i class="ph ph-trash"></i> 按住确认删除</span></button>`
+ preview: `<button data-demo="hold-del" class="relative overflow-hidden px-5 py-2.5 rounded-full text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 select-none"><span class="hold-fill absolute inset-0 bg-rose-500 origin-left scale-x-0"></span><span class="relative z-10 hold-label inline-flex items-center gap-1.5"><i class="ph ph-trash"></i> 按住确认删除</span></button>`
   },
   {
     id: "progress-download", title: "进度下载按钮", subtitle: "Progress Download", category: "按钮",
@@ -30,7 +30,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "split-action", title: "拆分执行按钮", subtitle: "Split Action Button", category: "按钮",
-    preview: `<div class="inline-flex rounded-full overflow-hidden shadow-md border border-indigo-500/30"><button data-demo="split-main" class="px-4 py-2 text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-400 transition">发布更新</button><button data-demo="split-sub" class="px-2.5 py-2 text-xs bg-indigo-600 text-white hover:bg-indigo-500 transition border-l border-white/20 flex items-center"><i class="ph ph-caret-down"></i></button></div>`
+ preview: `<div class="inline-flex rounded-full overflow-hidden shadow-md "><button data-demo="split-main" class="px-4 py-2 text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-400 transition">发布更新</button><button data-demo="split-sub" class="px-2.5 py-2 text-xs bg-indigo-600 text-white hover:bg-indigo-500 transition flex items-center"><i class="ph ph-caret-down"></i></button></div>`
   },
   {
     id: "radial-fab", title: "扇形悬浮菜单", subtitle: "Radial FAB Menu", category: "按钮",
@@ -38,7 +38,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "shimmer-cta", title: "流光边框 CTA", subtitle: "Shimmer Border CTA", category: "按钮",
-    preview: `<div class="shimmer-border-wrap rounded-full"><button data-demo="shimmer-cta" class="relative z-10 inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-white dark:bg-[#141418] text-xs font-semibold text-zinc-900 dark:text-white active:scale-95 transition"><i class="ph ph-sparkle text-indigo-500"></i> 立即升级</button></div>`
+ preview: `<div class="shimmer- rounded-full"><button data-demo="shimmer-cta" class="relative z-10 inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-white dark:bg-[#141418] text-xs font-semibold text-zinc-900 dark:text-white active:scale-95 transition"><i class="ph ph-sparkle text-indigo-500"></i> 立即升级</button></div>`
   },
   {
     id: "slide-unlock", title: "滑动确认解锁", subtitle: "Slide to Unlock", category: "按钮",

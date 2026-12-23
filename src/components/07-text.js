@@ -22,7 +22,7 @@ SM_COMPONENTS.push(
   },
   {
     id: "spotlight-box", title: "鼠标聚光灯框", subtitle: "Spotlight Hover Box", category: "文字与光标",
-    preview: `<div data-demo="spotlight" class="relative w-48 h-20 rounded-xl bg-zinc-900 border border-white/10 overflow-hidden flex items-center justify-center text-xs text-zinc-300 cursor-pointer"><div class="sp-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity" style="background: radial-gradient(80px circle at var(--x,50%) var(--y,50%), rgba(99,102,241,0.45), transparent)"></div><span class="relative z-10">移动鼠标聚光</span></div>`
+ preview: `<div data-demo="spotlight" class="relative w-48 h-20 rounded-xl bg-zinc-900 overflow-hidden flex items-center justify-center text-xs text-zinc-300 cursor-pointer"><div class="sp-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity" style="background: radial-gradient(80px circle at var(--x,50%) var(--y,50%), rgba(99,102,241,0.45), transparent)"></div><span class="relative z-10">移动鼠标聚光</span></div>`
   },
   {
     id: "wave-text", title: "波浪跳动文字", subtitle: "Wave Bounce Text", category: "文字与光标",
