@@ -2,6 +2,13 @@
 // 组件数据来自 src/components/*.js（SM_COMPONENTS），交互来自 src/demos.js。
 const CATEGORIES = ['全部', '按钮', '开关与选择', '表单与输入', '导航与标签', '卡片与内容', '反馈与加载', '文字与光标', '数据与图表', '商业与工具', '已收藏'];
 const COMPONENTS = SM_COMPONENTS;
+// 新集成组件置顶（Yalei 2026-12-23 确认）：默认「全部」视图排最前面，
+// 分类/收藏/搜索筛选沿用同一顺序，自然排在各自分类前列。
+const FEATURED_IDS = ['delete-dialog', 'selection-controls', 'date-picker', 'language-picker', 'boarding-pass', 'tool-approval', 'payment-methods'];
+COMPONENTS.sort((a, b) => {
+  const ia = FEATURED_IDS.indexOf(a.id), ib = FEATURED_IDS.indexOf(b.id);
+  return (ia === -1 ? FEATURED_IDS.length : ia) - (ib === -1 ? FEATURED_IDS.length : ib);
+});
 function getPreviewHTML(id) {
   const c = COMPONENTS.find(x => x.id === id);
   return c ? c.preview : `<span class="text-xs text-zinc-400">${id}</span>`;
