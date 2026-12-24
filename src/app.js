@@ -112,7 +112,7 @@ function renderGrid() {
     const isFav = favorites.includes(item.id);
     return `
       <article class="motion-card rounded-2xl border border-zinc-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-surface/90 shadow-sm overflow-hidden flex flex-col hover:border-zinc-300 dark:hover:border-white/[0.16] transition" style="animation-delay: ${Math.min(idx * 15, 240)}ms">
-        <div class="preview-stage relative h-[190px] w-full flex items-center justify-center p-4 bg-zinc-100/75 dark:bg-[#0a0a0d] border-b border-zinc-200/70 dark:border-white/[0.06] overflow-hidden" data-stage-id="${item.id}">
+        <div class="preview-stage relative h-[230px] w-full flex items-center justify-center p-4 bg-zinc-100/75 dark:bg-[#0a0a0d] border-b border-zinc-200/70 dark:border-white/[0.06] overflow-hidden" data-stage-id="${item.id}">
           <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
             <button class="reset-btn w-8 h-8 rounded-full flex items-center justify-center bg-white/85 dark:bg-white/[0.06] border border-zinc-200/80 dark:border-white/[0.08] text-zinc-400 hover:text-indigo-500 transition active:scale-90" data-id="${item.id}" title="还原初始状态">
               <i class="ph ph-arrow-counter-clockwise text-sm"></i>
